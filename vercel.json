@@ -8,7 +8,7 @@
       "destination": "https://trendril-api.onrender.com/api/v1/:path*"
     },
     {
-      "source": "/((?!css/|js/|favicon.ico|robots.txt|playground-runtime.html).*)",
+      "source": "/:path*",
       "destination": "/index.html"
     }
   ],
