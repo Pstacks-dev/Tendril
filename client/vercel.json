@@ -2,14 +2,14 @@
   "version": 2,
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
+  "routes": [
     {
-      "source": "/api/v1/:path*",
-      "destination": "https://trendril-api.onrender.com/api/v1/:path*"
+      "src": "/api/v1/(.*)",
+      "dest": "https://trendril-api.onrender.com/api/v1/$1"
     },
     {
-      "source": "/:path*",
-      "destination": "/index.html"
+      "src": "/(.*)",
+      "dest": "/index.html"
     }
   ],
   "headers": [
