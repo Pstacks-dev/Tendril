@@ -22,7 +22,7 @@ export async function up(knex){
    for(let mi=0;mi<expanded.length;mi++){
     let module=existing.length===3&&[0,2,4].includes(mi)?existing[[0,2,4].indexOf(mi)]:existing.length===5?existing[mi]:null;
     if(!module){const [id]=await trx('modules').insert({course_id:course.id,title:expanded[mi].title,description:expanded[mi].description,sort_order:mi});module={id}}
-    await trx('modules').where({id:module.id}).update({course_id:course.id,title:expanded[mi].title,description:expanded[mi].description,sort_order:mi});moduleIds.push(module.id);
+    await trx('modules').where({id:module.id}).update({course_id:course.id,title:expanded[mi].title,description:expanded[mi].description,sort_order:mi});
     for(let li=0;li<expanded[mi].lessons.length;li++){
      const lesson=expanded[mi].lessons[li];const found=await trx('lessons').where({module_id:module.id,slug:lesson.slug}).first();
      if(found)await trx('lessons').where({id:found.id}).update({title:lesson.title,summary:lesson.summary,content:lesson.content,duration_minutes:lesson.minutes,sort_order:li,has_quiz:true});
