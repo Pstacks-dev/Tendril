@@ -54,6 +54,10 @@
     {
       "source": "/courses/:slug*",
       "destination": "/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ],
   "headers": [
@@ -83,5 +87,6 @@
         }
       ]
     }
-  ]
+  ],
+  "outputDirectory": "client"
 }
