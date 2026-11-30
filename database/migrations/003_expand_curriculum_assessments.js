@@ -1,15 +1,21 @@
 import {expandCourse,moduleNames} from '../seeds/expandedCurriculum.js';
 import {courses,tracks} from '../seeds/curriculum.js';
 
+async function insertId(query) {
+ const rows = await query.returning('id');
+ const first = rows?.[0];
+ return first && typeof first === 'object' ? first.id : first;
+}
+
 async function insertLesson(trx,moduleId,lesson,order){
  const [lessonId]=await trx('lessons').insert({module_id:moduleId,slug:lesson.slug,title:lesson.title,summary:lesson.summary,content:lesson.content,duration_minutes:lesson.minutes,sort_order:order,has_quiz:true});
  for(const q of lesson.quiz||[])await trx('questions').insert({lesson_id:lessonId,prompt:q.q,options:JSON.stringify(q.o),correct_index:q.a,explanation:q.e});
 }
 
 export async function up(knex){
- await knex.schema.createTableIfNotExists('assessments',t=>{t.increments('id');t.integer('course_id').unsigned().notNullable().references('id').inTable('courses').onDelete('CASCADE');t.integer('module_id').unsigned().nullable().references('id').inTable('modules').onDelete('CASCADE');t.string('type').notNullable();t.string('title').notNullable();t.integer('pass_percentage').notNullable().defaultTo(70);t.unique(['module_id','type']);t.index(['course_id','type'])});
- await knex.schema.createTableIfNotExists('assessment_questions',t=>{t.increments('id');t.integer('assessment_id').unsigned().notNullable().references('id').inTable('assessments').onDelete('CASCADE');t.text('prompt').notNullable();t.text('options').notNullable();t.integer('correct_index').notNullable();t.text('explanation').notNullable();t.integer('sort_order').notNullable()});
- await knex.schema.createTableIfNotExists('assessment_attempts',t=>{t.increments('id');t.integer('assessment_id').unsigned().notNullable().references('id').inTable('assessments').onDelete('CASCADE');t.integer('user_id').unsigned().notNullable().references('id').inTable('users').onDelete('CASCADE');t.integer('score').notNullable();t.integer('total').notNullable();t.integer('percentage').notNullable();t.boolean('passed').notNullable();t.timestamp('created_at').defaultTo(knex.fn.now());t.index(['user_id','assessment_id'])});
+ if (!(await knex.schema.hasTable('assessments'))) await knex.schema.createTable('assessments',t=>{t.increments('id');t.integer('course_id').unsigned().notNullable().references('id').inTable('courses').onDelete('CASCADE');t.integer('module_id').unsigned().nullable().references('id').inTable('modules').onDelete('CASCADE');t.string('type').notNullable();t.string('title').notNullable();t.integer('pass_percentage').notNullable().defaultTo(70);t.unique(['module_id','type']);t.index(['course_id','type'])});
+ if (!(await knex.schema.hasTable('assessment_questions'))) await knex.schema.createTable('assessment_questions',t=>{t.increments('id');t.integer('assessment_id').unsigned().notNullable().references('id').inTable('assessments').onDelete('CASCADE');t.text('prompt').notNullable();t.text('options').notNullable();t.integer('correct_index').notNullable();t.text('explanation').notNullable();t.integer('sort_order').notNullable()});
+ if (!(await knex.schema.hasTable('assessment_attempts'))) await knex.schema.createTable('assessment_attempts',t=>{t.increments('id');t.integer('assessment_id').unsigned().notNullable().references('id').inTable('assessments').onDelete('CASCADE');t.integer('user_id').unsigned().notNullable().references('id').inTable('users').onDelete('CASCADE');t.integer('score').notNullable();t.integer('total').notNullable();t.integer('percentage').notNullable();t.boolean('passed').notNullable();t.timestamp('created_at').defaultTo(knex.fn.now());t.index(['user_id','assessment_id'])});
  await knex.transaction(async trx=>{
   for(const trackSeed of tracks){
    let track=await trx('tracks').where({slug:trackSeed.slug}).first();
