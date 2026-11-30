@@ -1,6 +1,12 @@
 import {tracks, courses} from '../seeds/curriculum.js';
 
-async function insertId(query) {\n  const rows = await query.returning('id');\n  const first = rows?.[0];\n  return first && typeof first === 'object' ? first.id : first;\n}\n\nasync function insertLesson(knex, moduleId, lesson, sortOrder) {
+async function insertId(query) {
+  const rows = await query.returning('id');
+  const first = rows?.[0];
+  return first && typeof first === 'object' ? first.id : first;
+}
+
+async function insertLesson(knex, moduleId, lesson, sortOrder) {
   const lessonId = await insertId(knex('lessons').insert({
     module_id: moduleId,
     slug: lesson.slug,
