@@ -120,3 +120,43 @@
 .catalog-card-body .btn{border-radius:8px;margin-top:auto}
 @media(max-width:1050px){.dashboard-main-grid{grid-template-columns:minmax(0,1.4fr) minmax(235px,.8fr)}.learning-row{grid-template-columns:34px minmax(100px,1.2fr) minmax(65px,.8fr) 34px 14px}.learning-status{display:none}.learning-table-head span:nth-child(3){display:none}}
 @media(max-width:760px){.app-topbar{height:66px;padding:0 16px}.app-layout{display:block;min-height:calc(100vh - 66px)}.app-content{padding:1.25rem 14px}.dashboard-welcome{align-items:flex-start;flex-direction:column}.dashboard-quick-actions{width:100%}.dashboard-stat-grid{gap:.55rem}.dashboard-stat-card{padding:.7rem;min-height:100px;grid-template-columns:32px 1fr;column-gap:.5rem}.dashboard-stat-icon{width:32px;height:32px}.dashboard-stat-card strong{font-size:1.25rem}.dashboard-stat-card small{font-size:.65rem}.dashboard-stat-link{font-size:.66rem}.dashboard-main-grid{grid-template-columns:1fr}.learning-table-head{display:none}.learning-row{grid-template-columns:34px minmax(0,1fr) 38px 15px;gap:.55rem;padding:.8rem .2rem}.learning-progress{grid-column:2;grid-row:2}.learning-percent{grid-column:3;grid-row:1}.learning-status{display:none}.learning-arrow{grid-column:4;grid-row:1}.recommend-grid,.enrolled-course-grid,.catalog-feature-grid{grid-template-columns:1fr}.recommend-card{display:grid;grid-template-columns:112px minmax(0,1fr)}.recommend-art{height:100%;min-height:132px}.all-courses-heading{align-items:flex-start;flex-direction:column}.course-filter-form{width:100%}.course-filter-form .input,.course-filter-form input.input{flex:1;min-width:0;width:100%}.course-filter-form .btn{width:100%}.dashboard-recommendations,.enrolled-course-section,.all-courses-section{padding:.9rem}.catalog-welcome>.btn{align-self:flex-start}}
+
+/* Final visual pass: align the learner UI with Tendril's own paper / ink / lime palette. */
+.app-shell{background:var(--paper);color:var(--ink)}
+.app-topbar,.app-sidebar{background:var(--card);border-color:var(--line);color:var(--ink)}
+.app-topbar .wordmark{color:var(--ink)}
+.app-topbar .wordmark span{color:var(--moss)}
+.app-layout,.app-content{background:var(--paper)}
+.sidebar-link{color:var(--muted)}
+.sidebar-link.active,.sidebar-link:hover{background:rgba(104,116,81,.13);color:var(--ink)}
+.dashboard-welcome h1,.dashboard-panel-heading h2,.all-courses-heading h2{color:var(--ink)}
+.dashboard-welcome p,.dashboard-panel-heading p,.all-courses-heading p{color:var(--muted)}
+.dashboard-stat-card,.dashboard-panel,.dashboard-recommendations,.enrolled-course-section,.all-courses-section,.recommend-card,.enrolled-course-card,.catalog-feature-card{background:var(--card);border-color:var(--line);box-shadow:var(--shadow)}
+.dashboard-stat-card strong,.dashboard-profile h3,.learning-course-copy strong,.recommend-copy h3,.catalog-card-body h3,.enrolled-course-card h3{color:var(--ink)}
+.dashboard-stat-card small,.dashboard-stat-link,.learning-course-copy small,.progress-summary small,.progress-highlight>small,.recommend-copy>p,.catalog-card-body>p,.enrolled-course-card p{color:var(--muted)}
+.dashboard-stat-icon{background:rgba(104,116,81,.16);color:var(--moss)}
+.stat-teal,.stat-violet,.stat-coral{background:rgba(104,116,81,.14);color:var(--moss)}
+.dashboard-stat-link,.learning-row,.recommend-meta,.catalog-card-meta{border-color:var(--line)}
+.learning-table-head,.progress-summary{background:rgba(118,111,100,.09);color:var(--muted)}
+.learning-course-icon,.course-track-icon{background:rgba(104,116,81,.16);color:var(--moss)}
+.learning-row:nth-child(2n) .learning-course-icon{background:rgba(183,131,89,.16);color:var(--clay)}
+.learning-progress{background:var(--line)}
+.learning-progress i{background:var(--moss)}
+.learning-percent,.learning-status,.learning-arrow{color:var(--muted)}
+.learning-status{border-color:var(--line)}
+.dashboard-avatar{background:rgba(104,116,81,.14);color:var(--moss);border-color:rgba(104,116,81,.28)}
+.progress-highlight-top{color:var(--muted)}
+.progress-highlight-top b,.progress-panel .dashboard-panel-heading .text-link,.recommend-meta a,.enrolled-course-card>a:last-child{color:var(--moss)}
+.progress-highlight .progress{background:var(--line)}
+.progress-highlight .progress>span,.enrolled-course-card .progress>span{background:var(--lime)}
+.recommend-art,.catalog-art{background-color:var(--moss);background-size:cover;background-position:center}
+.recommend-art:before,.catalog-art:before{opacity:.08}
+.recommend-art span,.catalog-art span{background:rgba(22,21,18,.48);border-color:rgba(247,241,230,.45);color:var(--card);backdrop-filter:blur(5px)}
+.recommend-card:nth-child(3n+2) .recommend-art,.catalog-art-1,.recommend-card:nth-child(3n+3) .recommend-art,.catalog-art-2,.catalog-art-3,.catalog-art-4{background-color:var(--moss)}
+.recommend-copy .eyebrow,.catalog-card-body .eyebrow{color:var(--moss)}
+.catalog-card-meta b{color:var(--clay)}
+.dashboard-panel-heading .btn,.btn.secondary{border-color:var(--line);color:var(--ink)}
+.course-filter-form .input{background:var(--card);border-color:var(--line);color:var(--ink)}
+.catalog-card-body .btn,.dashboard-quick-actions .btn:not(.secondary),.catalog-welcome>.btn{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.catalog-card-body .btn.secondary,.dashboard-quick-actions .btn.secondary{background:transparent;color:var(--ink)}
+.dashboard-stat-card:hover,.catalog-feature-card:hover{box-shadow:0 18px 42px rgba(48,39,24,.13)}
