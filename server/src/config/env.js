@@ -6,7 +6,10 @@ const schema = z.object({
   PORT: z.coerce.number().default(3000),
   APP_ORIGIN: z.string().url().default('http://localhost:3000'),
   SESSION_SECRET: z.string().min(32),
-  DATABASE_CLIENT: z.enum(['sqlite3', 'pg']).default('sqlite3'),
+  // DATABASE_CLIENTS is the canonical Render variable. Keep DATABASE_CLIENT
+  // as a backwards-compatible fallback for existing environments.
+  DATABASE_CLIENTS: z.enum(['sqlite3', 'pg']).optional(),
+  DATABASE_CLIENT: z.enum(['sqlite3', 'pg']).optional(),
   DATABASE_URL: z.string().optional(),
   SQLITE_FILE: z.string().default('./database/trendril.sqlite'),
   UPLOAD_DIR: z.string().default('./uploads'),
@@ -21,4 +24,8 @@ const schema = z.object({
   MAIL_FROM: z.string().default('hello@trendril.local')
 });
 
-export const env = schema.parse(process.env);
+const parsed = schema.parse(process.env);
+export const env = {
+  ...parsed,
+  DATABASE_CLIENTS: parsed.DATABASE_CLIENTS ?? parsed.DATABASE_CLIENT ?? 'sqlite3'
+};
