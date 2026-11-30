@@ -1,7 +1,7 @@
 import {tracks, courses} from '../seeds/curriculum.js';
 
-async function insertLesson(knex, moduleId, lesson, sortOrder) {
-  const [lessonId] = await knex('lessons').insert({
+async function insertId(query) {\n  const rows = await query.returning('id');\n  const first = rows?.[0];\n  return first && typeof first === 'object' ? first.id : first;\n}\n\nasync function insertLesson(knex, moduleId, lesson, sortOrder) {
+  const lessonId = await insertId(knex('lessons').insert({
     module_id: moduleId,
     slug: lesson.slug,
     title: lesson.title,
@@ -27,7 +27,7 @@ export async function up(knex) {
     for (const track of tracks) {
       let trackRow = await trx('tracks').where({slug: track.slug}).first();
       if (!trackRow) {
-        const [id] = await trx('tracks').insert(track);
+        const id = await insertId(trx('tracks').insert(track));
         trackRow = {id, ...track};
       }
       const seed = courses.find(course => course.track === track.slug);
@@ -35,14 +35,14 @@ export async function up(knex) {
 
       const existingCourses = await trx('courses').where({track_id: trackRow.id}).orderBy('sort_order');
       if (!existingCourses.length) {
-        const [courseId] = await trx('courses').insert({
+        const courseId = await insertId(trx('courses').insert({
           track_id: trackRow.id, slug: seed.slug, title: seed.title,
           description: seed.description, level: seed.level,
           duration_minutes: seed.minutes, sort_order: 0
         });
         for (let mi = 0; mi < seed.modules.length; mi++) {
           const module = seed.modules[mi];
-          const [moduleId] = await trx('modules').insert({course_id: courseId, title: module.title, description: module.description, sort_order: mi});
+          const moduleId = await insertId(trx('modules').insert({course_id: courseId, title: module.title, description: module.description, sort_order: mi}));
           for (let li = 0; li < module.lessons.length; li++) await insertLesson(trx, moduleId, module.lessons[li], li);
         }
         continue;
@@ -65,7 +65,7 @@ export async function up(knex) {
         const moduleSeed = seed.modules[mi];
         let module = oldModules[mi];
         if (!module) {
-          const [moduleId] = await trx('modules').insert({course_id: canonical.id, title: moduleSeed.title, description: moduleSeed.description, sort_order: mi});
+          const moduleId = await insertId(trx('modules').insert({course_id: canonical.id, title: moduleSeed.title, description: moduleSeed.description, sort_order: mi}));
           module = {id: moduleId};
         } else {
           await trx('modules').where({id: module.id}).update({course_id: canonical.id, title: moduleSeed.title, description: moduleSeed.description, sort_order: mi});
