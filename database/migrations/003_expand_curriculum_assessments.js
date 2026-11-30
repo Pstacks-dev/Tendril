@@ -8,7 +8,7 @@ async function insertId(query) {
 }
 
 async function insertLesson(trx,moduleId,lesson,order){
- const [lessonId]=await trx('lessons').insert({module_id:moduleId,slug:lesson.slug,title:lesson.title,summary:lesson.summary,content:lesson.content,duration_minutes:lesson.minutes,sort_order:order,has_quiz:true});
+ const lessonId=await insertId(trx('lessons').insert({module_id:moduleId,slug:lesson.slug,title:lesson.title,summary:lesson.summary,content:lesson.content,duration_minutes:lesson.minutes,sort_order:order,has_quiz:true}));
  for(const q of lesson.quiz||[])await trx('questions').insert({lesson_id:lessonId,prompt:q.q,options:JSON.stringify(q.o),correct_index:q.a,explanation:q.e});
 }
 
