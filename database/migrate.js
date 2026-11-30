@@ -12,13 +12,13 @@ try {
   // instead of attempting to recreate existing tables.
   const present = await Promise.all(baselineTables.map(table => db.schema.hasTable(table)));
   if (present.every(Boolean)) {
-    await db.schema.createTableIfNotExists('knex_migrations', table => {
+    if (!(await db.schema.hasTable('knex_migrations'))) await db.schema.createTable('knex_migrations', table => {
       table.increments('id').primary();
       table.string('name').notNullable();
       table.integer('batch').notNullable();
       table.timestamp('migration_time');
     });
-    await db.schema.createTableIfNotExists('knex_migrations_lock', table => {
+    if (!(await db.schema.hasTable('knex_migrations_lock'))) await db.schema.createTable('knex_migrations_lock', table => {
       table.integer('index').primary();
       table.integer('is_locked').notNullable().defaultTo(0);
     });
