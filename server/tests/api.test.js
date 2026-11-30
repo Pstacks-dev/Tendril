@@ -13,4 +13,42 @@ describe('Trendril API',()=>{
  it('returns quiz feedback without exposing answers in the question fetch',async()=>{await post('/auth/signup',{name:'Quiz Learner',email:`quiz-${Date.now()}@example.com`,password:'a-long-test-password'});await post(`/courses/${course.id}/enroll`,{});const q=await agent.get(`/api/v1/lessons/${lesson.id}`);expect(q.body.questions[0]).not.toHaveProperty('correct_index');const answers={};q.body.questions.forEach(x=>answers[x.id]=0);const result=await post(`/lessons/${lesson.id}/quiz`,{answers});expect(result.status).toBe(200);expect(result.body.total).toBeGreaterThan(0);});
  it('validates and processes an avatar upload',async()=>{await post('/auth/signup',{name:'Avatar Learner',email:`avatar-${Date.now()}@example.com`,password:'a-long-test-password'});const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p7sAAAAASUVORK5CYII=','base64');const res=await agent.post('/api/v1/account/avatar').set('CSRF-Token',agent.csrf).attach('avatar',png,{filename:'avatar.png',contentType:'image/png'});expect(res.status).toBe(200);expect(res.body.avatarUrl).toContain('/uploads/avatar-');});
  it('requires a session for protected endpoints',async()=>{const anon=request.agent(app);const res=await anon.get('/api/v1/profile');expect(res.status).toBe(401)});
+
+ it('checks health, tracks, course filters and missing-course handling',async()=>{
+  const health=await agent.get('/health');expect(health.status).toBe(200);expect(health.body.status).toBe('ok');expect(health.body.database).toBe('connected');
+  const tracks=await agent.get('/api/v1/tracks');expect(tracks.status).toBe(200);expect(Array.isArray(tracks.body.tracks)).toBe(true);
+  const filtered=await agent.get('/api/v1/courses?track=web-development&q=HTML');expect(filtered.status).toBe(200);expect(Array.isArray(filtered.body.courses)).toBe(true);
+  const missing=await agent.get('/api/v1/courses/not-a-real-course');expect(missing.status).toBe(404);
+ });
+ it('covers dashboard, profile, achievements and playground endpoints',async()=>{
+  await post('/auth/signup',{name:'Dashboard Learner',email:`dashboard-${Date.now()}@example.com`,password:'a-long-test-password'});
+  const dashboard=await agent.get('/api/v1/dashboard');expect(dashboard.status).toBe(200);expect(dashboard.body).toHaveProperty('courses');
+  const profile=await agent.get('/api/v1/profile');expect(profile.status).toBe(200);expect(profile.body.user.name).toBe('Dashboard Learner');
+  const achievements=await agent.get('/api/v1/achievements');expect(achievements.status).toBe(200);expect(Array.isArray(achievements.body.achievements)).toBe(true);
+  const run=await post('/playground/run',{title:'API test snippet',html:'<h1>Test</h1>',css:'',javascript:'',react:'',tailwind:''});expect(run.status).toBe(201);expect(run.body.snippetId).toBeTruthy();
+  const updated=await agent.patch('/api/v1/account/profile').set('CSRF-Token',agent.csrf).send({name:'Dashboard Builder',theme:'dark'});expect(updated.status).toBe(200);expect(updated.body.updated).toBe(true);
+ });
+ it('covers login, logout, forgot-password and password reset',async()=>{
+  const email=`recovery-${Date.now()}@example.com`;
+  await post('/auth/signup',{name:'Recovery Learner',email,password:'a-long-test-password'});
+  const logout=await post('/auth/logout',{});expect(logout.status).toBe(204);
+  const fresh=await agent.get('/api/v1/csrf');agent.csrf=fresh.body.csrfToken;
+  const login=await post('/auth/login',{email,password:'a-long-test-password'});expect(login.status).toBe(200);
+  const forgot=await post('/auth/forgot-password',{email});expect(forgot.status).toBe(200);expect(forgot.body.developmentResetToken).toBeTruthy();
+  const reset=await post('/auth/reset-password',{token:forgot.body.developmentResetToken,password:'another-long-password'});expect(reset.status).toBe(200);
+  const relogin=await post('/auth/login',{email,password:'another-long-password'});expect(relogin.status).toBe(200);
+ });
+ it('covers avatar removal and account email/password settings',async()=>{
+  const email=`settings-${Date.now()}@example.com`;
+  await post('/auth/signup',{name:'Settings Learner',email,password:'a-long-test-password'});
+  const profile=await agent.patch('/api/v1/account/profile').set('CSRF-Token',agent.csrf).send({theme:'light'});expect(profile.status).toBe(200);
+  const password=await agent.patch('/api/v1/account/password').set('CSRF-Token',agent.csrf).send({currentPassword:'a-long-test-password',newPassword:'new-long-test-password'});expect(password.status).toBe(200);
+  const emailChange=await agent.patch('/api/v1/account/email').set('CSRF-Token',agent.csrf).send({email:`changed-${Date.now()}@example.com`,password:'new-long-test-password'});expect(emailChange.status).toBe(200);
+  const avatarDelete=await agent.delete('/api/v1/account/avatar').set('CSRF-Token',agent.csrf);expect(avatarDelete.status).toBe(200);expect(avatarDelete.body.removed).toBe(true);
+ });
+ it('rejects invalid CSRF tokens on state-changing requests',async()=>{
+  const res=await request(app).post('/api/v1/auth/signup').set('CSRF-Token','invalid-token').send({name:'No CSRF',email:`csrf-${Date.now()}@example.com`,password:'a-long-test-password'});
+  expect(res.status).toBe(403);expect(res.body.error.code).toBe('CSRF_INVALID');
+ });
+
 });
