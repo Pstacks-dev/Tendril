@@ -1,4 +1,52 @@
 let csrfToken='';
-async function refreshCsrf(){const r=await fetch('/api/v1/csrf',{credentials:'same-origin'});if(r.ok)csrfToken=(await r.json()).csrfToken;}
-export async function api(path,options={}){const method=(options.method||'GET').toUpperCase();if(!['GET','HEAD','OPTIONS'].includes(method)&&!csrfToken)await refreshCsrf();const headers={...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(options.headers||{})};if(!['GET','HEAD','OPTIONS'].includes(method))headers['CSRF-Token']=csrfToken;const response=await fetch(`/api/v1${path}`,{credentials:'same-origin',...options,headers});if(response.status===204)return null;const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error?.message||'The request could not be completed.');if(path==='/auth/login'||path==='/auth/signup')await refreshCsrf();if(path==='/auth/logout')csrfToken='';return data;}
+
+async function refreshCsrf(){
+  const response=await fetch('/api/v1/csrf',{credentials:'same-origin',cache:'no-store'});
+  if(!response.ok)throw new Error('Your session could not be refreshed. Reload the page and sign in again.');
+  const data=await response.json();
+  if(!data.csrfToken)throw new Error('The server did not provide a security token. Reload the page and try again.');
+  csrfToken=data.csrfToken;
+  return csrfToken;
+}
+
+const isSafeMethod=method=>['GET','HEAD','OPTIONS'].includes(method);
+
+async function send(path,options,method){
+  const headers={
+    ...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),
+    ...(options.headers||{})
+  };
+  if(!isSafeMethod(method))headers['CSRF-Token']=csrfToken;
+  return fetch(`/api/v1${path}`,{
+    credentials:'same-origin',
+    cache:'no-store',
+    ...options,
+    headers
+  });
+}
+
+export async function api(path,options={}){
+  const method=(options.method||'GET').toUpperCase();
+  if(!isSafeMethod(method)&&!csrfToken)await refreshCsrf();
+
+  let response=await send(path,options,method);
+  let data= response.status===204 ? null : await response.json().catch(()=>({}));
+
+  // A stale CSRF token is rejected before the route handler runs, so it is
+  // safe to fetch a fresh token and retry this request exactly once.
+  if(response.status===403&&data?.error?.code==='CSRF_INVALID'&&!isSafeMethod(method)){
+    await refreshCsrf();
+    response=await send(path,options,method);
+    data=response.status===204?null:await response.json().catch(()=>({}));
+  }
+
+  if(response.status===204)return null;
+  if(!response.ok)throw new Error(data?.error?.message||'The request could not be completed.');
+
+  // Login/signup regenerate the session, which also replaces its CSRF secret.
+  if(path==='/auth/login'||path==='/auth/signup')await refreshCsrf();
+  if(path==='/auth/logout')csrfToken='';
+  return data;
+}
+
 export async function request(path,options={}){return api(path,options)}
