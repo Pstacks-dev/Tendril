@@ -1,0 +1,3 @@
+import {logger} from '../utils/logger.js';
+export function notFound(req,res){res.status(404).json({error:{code:'NOT_FOUND',message:'That resource does not exist.'}})}
+export function errorHandler(err,req,res,next){if(err.name==='ZodError'){return res.status(400).json({error:{code:'VALIDATION_ERROR',message:err.issues.map(x=>`${x.path.join('.')}: ${x.message}`).join('; ')}})}logger.error({message:err.message,stack:err.stack,path:req.path});if(res.headersSent)return next(err);const status=err.status||500;res.status(status).json({error:{code:err.code||'INTERNAL_ERROR',message:status>=500?'Something went wrong. Please try again.':err.message}})}

@@ -1,0 +1,130 @@
+{
+  "auditDate": "2026-11-28",
+  "scope": {
+    "courses": 5,
+    "modules": 25,
+    "lessons": 400,
+    "assessments": 30
+  },
+  "structure": {
+    "uniqueTitles": 400,
+    "uniqueSlugs": 400,
+    "uniqueExactBodies": 400,
+    "wordCount": {
+      "min": 257,
+      "average": 438,
+      "max": 583
+    },
+    "lessonsBelow250": 0
+  },
+  "repetition": {
+    "paragraphsRepeatedAtLeast10": 73,
+    "topRepeatedParagraphs": [
+      {
+        "count": 35,
+        "paragraph": "the browser does not interpret utility names as a special runtime language tailwind scans project source generates the corresponding css and lets the browser apply those rules through the normal cascade that means computed styles inherited values responsive media queries and accessibility behavior still matter when a result differs from the design expectation inspect the generated or computed css rather than guessing based on the order of words in the class attribute"
+      },
+      {
+        "count": 35,
+        "paragraph": "for this topic keep three questions in view what relationship does the markup express which css property or state does each utility represent what happens when the available width content length or interaction state changes answering these questions turns class selection into a deliberate engineering decision instead of trial and error"
+      },
+      {
+        "count": 35,
+        "paragraph": "read the snippet from the outside inward identify the semantic element then map each utility to its responsibility if a class controls layout ask whether the parent child relationship is correct if it controls appearance check contrast and consistency with nearby components if it is a state variant verify that the state can actually be reached by pointer keyboard or assistive technology"
+      },
+      {
+        "count": 35,
+        "paragraph": "after the first pass change the content rather than only the colors use a longer heading a missing description a narrow viewport and keyboard only navigation record what breaks decide whether the issue belongs in the markup the component api or the utility choices and make the smallest correction keep a before and after note explaining the trade off you made"
+      },
+      {
+        "count": 35,
+        "paragraph": "start with semantic structure and the content s real hierarchy use utilities to express focused understandable styling decisions verify the computed css and responsive behavior in the browser test keyboard interaction contrast and realistic content variations"
+      },
+      {
+        "count": 35,
+        "paragraph": "this lesson treats the utility layer as part of a larger interface contract tailwind generates css but the browser still applies the cascade layout algorithms intrinsic sizing focus behavior and accessibility tree a class list cannot repair incorrect semantics or a confusing interaction model decide what the component must communicate identify the relevant browser behavior and then select utilities that express that decision"
+      },
+      {
+        "count": 35,
+        "paragraph": "the example below isolates the main technique read the markup from the outer layout inward identify the semantic region understand the parent child relationship and then map each utility to a css responsibility pay particular attention to responsive prefixes and state variants a prefixed utility is conditional it applies only when its media query or interaction condition is active the unprefixed classes should therefore form a complete and usable baseline"
+      },
+      {
+        "count": 35,
+        "paragraph": "in a real project inspect the computed styles rather than guessing confirm that the expected rule exists in the generated stylesheet that no competing declaration overrides it and that the browser is evaluating the relevant media query or state when the result is wrong isolate one variable at a time markup structure utility token generated css inherited value or containing block this approach is faster than adding increasingly specific overrides"
+      },
+      {
+        "count": 35,
+        "paragraph": "extend the example with realistic content and at least one edge case try a longer label missing optional content keyboard only use and an intermediate viewport capture what changed and explain whether the correction belongs in semantic html layout structure a design token or a utility class a strong implementation is not merely visually close it remains understandable when the data and environment change"
+      },
+      {
+        "count": 35,
+        "paragraph": "begin with content semantics and the relationship between elements choose utilities that express a clear layout appearance or interaction responsibility verify generated and computed css in the actual browser test realistic content keyboard use and responsive changes before considering the work complete"
+      },
+      {
+        "count": 34,
+        "paragraph": "the example isolates the main behavior trace the inputs identify the binding or browser api responsible for the result and predict the output before running it notice which values are local and which are shared with the caller"
+      },
+      {
+        "count": 33,
+        "paragraph": "treat the example as a small contract identify the input the state or data it reads the visible result and the boundary where responsibility belongs react rendering should remain a pure description of the interface put interaction work in event handlers and external synchronization in effects only when required"
+      },
+      {
+        "count": 33,
+        "paragraph": "read the code in stages first identify the component inputs next trace how the value reaches the jsx finally identify what causes a new render or what external system is being synchronized modify one input and predict the outcome before running the example"
+      },
+      {
+        "count": 33,
+        "paragraph": "extend the exercise with one realistic edge case keep the smallest working version then refactor names and component boundaries so another learner can understand the implementation without guessing record the expected behavior before testing"
+      },
+      {
+        "count": 33,
+        "paragraph": "use the browser console and react developer tools to inspect the component tree props and state check warnings as well as visible output missing keys controlled uncontrolled input changes and invalid hook usage are often early signs of a fragile implementation"
+      },
+      {
+        "count": 33,
+        "paragraph": "keep component inputs and state ownership explicit prefer declarative rendering and immutable updates preserve native html semantics and keyboard behavior test ordinary empty and boundary cases before expanding the feature"
+      },
+      {
+        "count": 30,
+        "paragraph": "the example below is deliberately small enough to inspect identify the element that carries the meaning the attribute that changes its behavior and the information a browser or assistive technology can obtain from it"
+      },
+      {
+        "count": 30,
+        "paragraph": "notice that the markup describes intent rather than visual appearance css can change its presentation without changing the underlying meaning javascript can enhance it but should not silently contradict the native behavior"
+      },
+      {
+        "count": 30,
+        "paragraph": "record what you observe in three places the source the browser s rendered page and the accessibility or network panel where relevant if those views disagree explain which representation is responsible and why"
+      },
+      {
+        "count": 30,
+        "paragraph": "a useful review is not simply does it look right ask whether the markup is valid whether the behavior is predictable with a keyboard whether the accessible name and relationships are clear and whether the feature still works under realistic constraints"
+      }
+    ],
+    "repeatedQuizStems": [
+      {
+        "count": 16,
+        "question": "what should you inspect first when this technique behaves unexpectedly?"
+      },
+      {
+        "count": 14,
+        "question": "which approach best supports maintainability?"
+      }
+    ]
+  },
+  "remediation": {
+    "shortHtmlAndJavaScriptLessonsDeepened": 49,
+    "duplicateTitlesRenamed": 2,
+    "lessonSlugsPreserved": true,
+    "remainingRepeatedParagraphGroupsNeedEditorialRewrite": true
+  },
+  "validation": {
+    "curriculumValidator": "passed",
+    "standardPlayground": "passed",
+    "advancedPlayground": "passed",
+    "nodeSyntaxChecks": "passed",
+    "vitest": "not run",
+    "liveBrowserVisualReview": "not run",
+    "productionDeployment": "not performed"
+  }
+}

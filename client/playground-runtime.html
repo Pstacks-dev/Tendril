@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trendril isolated code preview</title>
+<style>html,body{min-height:100%;margin:0}body{padding:24px;background:#fbfaf6;color:#24231f;font:16px/1.55 system-ui,sans-serif}*,*::before,*::after{box-sizing:border-box}.demo-card{max-width:720px;margin:12px auto;padding:28px;border:1px solid #e8e3d8;border-radius:18px;background:#fff;box-shadow:0 12px 32px #30271612}.eyebrow{font-size:11px;letter-spacing:.13em;color:#7a8057;font-weight:700}.description{color:#68665f}button{border:0;border-radius:999px;padding:11px 17px;background:#222;color:white;cursor:pointer}.swatches{display:flex;gap:10px;margin-top:22px}.swatches i{width:48px;height:48px;border-radius:12px;background:#b8c18c}.swatches i:nth-child(2){background:#d8b99b}.swatches i:nth-child(3){background:#9baec4}</style>
+</head>
+<body><main id="preview-root"><p class="description">Waiting for code…</p></main>
+<script>
+(()=>{
+ const send=(type,args=[])=>parent.postMessage({trendrilPlayground:true,type,args},'*');
+ const fmt=v=>{try{return typeof v==='string'?v:JSON.stringify(v)}catch{return String(v)}};
+ for(const method of ['log','info','warn','error']){const original=console[method].bind(console);console[method]=(...args)=>{original(...args);send(method,args.map(fmt))}}
+ addEventListener('error',e=>send('error',[e.message+' ('+e.lineno+':'+e.colno+')']));
+ addEventListener('unhandledrejection',e=>send('error',[String(e.reason)]));
+ const esc=s=>String(s).replace(/</g,'&lt;');
+ function run(data){
+  const mode=data.mode||'html'; const root=document.getElementById('preview-root');
+  document.querySelectorAll('[data-trendril-lib]').forEach(n=>n.remove());
+  root.innerHTML='';
+  const addScript=(src,attrs={})=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.dataset.trendrilLib='1';s.src=src;Object.entries(attrs).forEach(([k,v])=>s.setAttribute(k,v));s.onload=resolve;s.onerror=()=>reject(new Error('Could not load '+src));document.head.append(s)});
+  const addStyle=css=>{const s=document.createElement('style');s.textContent=css;document.head.append(s)};
+  const report=msg=>send('info',[msg]);
+  if(mode==='html'){root.innerHTML=data.html||'<h1>Hello, web</h1><p>Your HTML appears here.</p>';report('HTML preview rendered.');return}
+  if(mode==='css'){root.innerHTML='<main class="demo-card"><p class="eyebrow">CSS PLAYGROUND</p><h1>Style this page.</h1><p class="description">Change the CSS to update this card, its typography, spacing and colours.</p><button type="button">A sample button</button><div class="swatches"><i></i><i></i><i></i></div></main>';addStyle(data.css||'');report('CSS applied to the sample page.');return}
+  if(mode==='javascript'){root.innerHTML='<main class="demo-card"><p class="eyebrow">JAVASCRIPT PLAYGROUND</p><h1>Make this page respond.</h1><p id="message" class="description">Click the button or change the JavaScript.</p><button id="hello" type="button">Run interaction</button><p>Counter: <strong id="count">0</strong></p></main>';try{(new Function(data.javascript||''))();report('JavaScript executed.')}catch(e){send('error',[e.message])}return}
+  if(mode==='tailwind'||mode==='react'){
+   const tailwind=()=>addScript('https://cdn.tailwindcss.com');
+   if(mode==='tailwind'){
+    root.innerHTML=data.tailwind||'<main class="min-h-screen grid place-items-center bg-stone-100 p-8"><article class="max-w-md rounded-3xl bg-white p-8 shadow-xl"><p class="text-xs font-bold uppercase tracking-widest text-lime-700">Tailwind CSS</p><h1 class="mt-3 text-3xl font-bold text-stone-900">Style with utility classes.</h1><p class="mt-3 text-stone-600">Edit the HTML and use Tailwind utilities to change this card.</p><button class="mt-6 rounded-full bg-stone-900 px-5 py-3 text-white hover:bg-lime-800">Try a utility</button></article></main>';
+    tailwind().then(()=>report('Tailwind CSS loaded and applied.')).catch(e=>send('error',[e.message]));return;
+   }
+   root.innerHTML='<div id="root"></div>';
+   Promise.all([tailwind(),addScript('https://unpkg.com/react@18.3.1/umd/react.development.js'),addScript('https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js'),addScript('https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.10/babel.min.js')]).then(()=>{
+    const source=data.react||`function App(){const [count,setCount]=React.useState(0);return <main className="min-h-screen grid place-items-center bg-stone-100 p-8"><section className="rounded-3xl bg-white p-8 shadow-xl"><p className="text-xs font-bold uppercase tracking-widest text-lime-700">React + Tailwind</p><h1 className="mt-3 text-3xl font-bold">Hello from React</h1><p className="mt-2 text-stone-600">The button has been clicked {count} times.</p><button className="mt-5 rounded-full bg-stone-900 px-5 py-3 text-white" onClick={()=>setCount(count+1)}>Click me</button></section></main>}`;
+    try{const compiled=Babel.transform(source,{presets:['react']}).code;const execute=new Function('React','ReactDOM',compiled+'\n;return typeof App!=="undefined"?App:(typeof defaultExport!=="undefined"?defaultExport:null);');const App=execute(React,ReactDOM);if(!App)throw new Error('Define a React component named App.');ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));report('React JSX compiled. React and Tailwind are ready.')}catch(e){send('error',[e.message])}
+   }).catch(e=>send('error',[e.message]));return;
+  }
+ }
+ addEventListener('message',e=>{if(e.source!==parent||e.data?.type!=='trendril:run')return;run(e.data)});
+ send('info',['Isolated preview ready.']);
+})();
+</script></body></html>

@@ -1,0 +1,221 @@
+openapi: 3.1.0
+info:
+  title: Trendril API
+  version: 1.0.0
+  description: REST API for the Trendril learning platform. Mutating requests require the CSRF-Token header.
+servers:
+  - url: /api/v1
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: trendril.sid
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: {type: string}
+            message: {type: string}
+    User:
+      type: object
+      properties:
+        id: {type: integer}
+        email: {type: string, format: email}
+        name: {type: string}
+        avatarUrl: {type: [string, 'null']}
+        emailVerified: {type: boolean}
+security:
+  - sessionCookie: []
+paths:
+  /csrf:
+    get:
+      security: []
+      summary: Obtain a CSRF token
+      responses:
+        '200': {description: CSRF token}
+  /auth/signup:
+    post:
+      security: []
+      summary: Create an account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name: {type: string, minLength: 2, maxLength: 60}
+                email: {type: string, format: email}
+                password: {type: string, minLength: 10, maxLength: 128}
+      responses:
+        '201': {description: Account created}
+        '409': {description: Email already exists}
+  /auth/login:
+    post:
+      security: []
+      summary: Start a session
+      responses:
+        '200': {description: Authenticated}
+        '401': {description: Invalid credentials}
+  /auth/logout:
+    post:
+      summary: End the current session
+      responses:
+        '204': {description: Logged out}
+  /auth/me:
+    get:
+      summary: Current user
+      responses:
+        '200': {description: Current user}
+        '401': {description: Not authenticated}
+  /auth/forgot-password:
+    post:
+      security: []
+      summary: Request a password reset
+      responses:
+        '200': {description: Generic response that does not disclose account existence}
+  /auth/reset-password:
+    post:
+      security: []
+      summary: Reset a password using a one-time token
+      responses:
+        '200': {description: Password updated}
+        '400': {description: Token invalid or expired}
+  /auth/verify-email:
+    post:
+      summary: Verify an email address
+      responses:
+        '200': {description: Email verified}
+        '400': {description: Invalid verification token}
+  /tracks:
+    get:
+      security: []
+      summary: List learning tracks
+      responses:
+        '200': {description: Tracks and courses}
+  /courses:
+    get:
+      security: []
+      summary: Search and filter courses
+      parameters:
+        - {in: query, name: q, schema: {type: string}}
+        - {in: query, name: track, schema: {type: string}}
+        - {in: query, name: level, schema: {type: string}}
+      responses:
+        '200': {description: Course catalogue}
+  /courses/{slug}:
+    get:
+      security: []
+      summary: Course outline and lessons
+      parameters:
+        - {in: path, name: slug, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Course details}
+        '404': {description: Not found}
+  /courses/{id}/enroll:
+    post:
+      summary: Enroll in a course
+      parameters:
+        - {in: path, name: id, required: true, schema: {type: integer}}
+      responses:
+        '201': {description: Enrollment created}
+        '401': {description: Login required}
+  /lessons/{id}:
+    get:
+      summary: Get lesson content and quiz
+      parameters:
+        - {in: path, name: id, required: true, schema: {type: integer}}
+      responses:
+        '200': {description: Lesson content}
+  /lessons/{id}/complete:
+    post:
+      summary: Mark a lesson complete and evaluate achievements
+      parameters:
+        - {in: path, name: id, required: true, schema: {type: integer}}
+      responses:
+        '200': {description: Completion saved}
+  /lessons/{id}/quiz:
+    post:
+      summary: Submit quiz answers
+      parameters:
+        - {in: path, name: id, required: true, schema: {type: integer}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                answers: {type: object, additionalProperties: {type: integer}}
+      responses:
+        '200': {description: Quiz result}
+  /dashboard:
+    get:
+      summary: Dashboard progress
+      responses:
+        '200': {description: Dashboard}
+  /profile:
+    get:
+      summary: Profile and learning statistics
+      responses:
+        '200': {description: Profile}
+  /achievements:
+    get:
+      summary: Locked and unlocked achievement definitions
+      responses:
+        '200': {description: Achievement list}
+  /account/profile:
+    patch:
+      summary: Update name or theme
+      responses:
+        '200': {description: Updated}
+  /account/avatar:
+    post:
+      summary: Upload and center-crop a profile picture
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                avatar: {type: string, format: binary}
+      responses:
+        '200': {description: Avatar URL}
+    delete:
+      summary: Remove profile picture
+      responses:
+        '200': {description: Removed}
+  /account/email:
+    patch:
+      summary: Change email after password confirmation
+      responses:
+        '200': {description: Verification email sent}
+  /account/password:
+    patch:
+      summary: Change password
+      responses:
+        '200': {description: Password updated}
+  /account/account:
+    delete:
+      summary: Delete account
+      responses:
+        '204': {description: Account deleted}
+  /playground/run:
+    post:
+      summary: Save a playground experiment (code is not executed server-side)
+      responses:
+        '201': {description: Snippet saved}
+  /health:
+    get:
+      servers:
+        - url: /
+      security: []
+      summary: Health and database readiness
+      responses:
+        '200': {description: Healthy}
+        '503': {description: Database unavailable}

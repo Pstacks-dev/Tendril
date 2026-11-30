@@ -1,0 +1,9 @@
+import {makeLesson} from './expandedCurriculum.js';
+export const reactTrack={slug:'react',title:'React',description:'Build component-driven interfaces with reusable UI, state and modern React patterns.',tint:'#d5e1e8'};
+const stages=[
+ {title:'Beginner',description:'Understand components, JSX, props, state and event-driven interfaces.',topics:['What React solves','Creating your first React app','JSX and expressions','Function components','Props and reusable UI','State with useState','Handling click events','Conditional rendering','Rendering lists and keys','Your first component project']},
+ {title:'Intermediate',description:'Compose components, manage effects and build data-driven experiences.',topics:['Component composition','Controlled form fields','Lifting state between components','useEffect and cleanup','Fetching data from an API','Loading and error states','Context for shared state','useReducer for complex updates','Custom hooks','Build a searchable catalogue']},
+ {title:'Advanced',description:'Design maintainable React applications with testing, performance and accessibility.',topics:['React rendering and reconciliation','Memoization with useMemo','Stable callbacks with useCallback','Error boundaries','Code splitting and lazy loading','Accessible component patterns','Testing components','State architecture decisions','Performance profiling','Build and deploy a React application']}
+];
+export const reactCourse={track:'react',slug:'react-complete-path',title:'React: Build Component-Driven Interfaces',description:'Learn React from your first component to accessible, tested and production-ready applications.',level:'Beginner to Advanced',minutes:0,modules:stages.map((stage,mi)=>({title:stage.title,description:stage.description,lessons:stage.topics.map((title,i)=>makeLesson('react',title,i,stage.title))}))};
+reactCourse.minutes=reactCourse.modules.reduce((sum,m)=>sum+m.lessons.reduce((n,l)=>n+l.minutes,0),0);

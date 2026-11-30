@@ -1,0 +1,44 @@
+{
+  "generatedAt": "2026-11-28T20:41:50.201Z",
+  "courses": 5,
+  "modules": 25,
+  "lessons": 400,
+  "assessments": 30,
+  "minLessonWords": 300,
+  "averageLessonWords": 435,
+  "lessonsBelow250Words": 0,
+  "lessonsWithCodeExamples": 400,
+  "lessonsWithKnowledgeChecks": 400,
+  "lessonReferenceSections": 0,
+  "duplicateTitles": [],
+  "duplicateSlugs": [],
+  "paragraphTypesRepeatedMoreThanTwice": 0,
+  "perCourse": [
+    {
+      "track": "html",
+      "modules": 5,
+      "lessons": 75
+    },
+    {
+      "track": "css",
+      "modules": 5,
+      "lessons": 76
+    },
+    {
+      "track": "javascript",
+      "modules": 5,
+      "lessons": 81
+    },
+    {
+      "track": "react",
+      "modules": 5,
+      "lessons": 78
+    },
+    {
+      "track": "tailwind",
+      "modules": 5,
+      "lessons": 90
+    }
+  ],
+  "failures": []
+}

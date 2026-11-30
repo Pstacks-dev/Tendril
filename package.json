@@ -1,0 +1,47 @@
+{
+  "name": "trendril",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch server/src/index.js",
+    "start": "node server/src/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "db:migrate": "node database/migrate.js",
+    "db:seed": "node database/seed.js",
+    "check": "node --check server/src/index.js && node --check server/src/routes/learning.js && node --check client/js/app.js && npm run test:playground && node scripts/test-advanced-playground.mjs && node database/validate-curriculum.js",
+    "test:playground": "node scripts/test-playground.mjs",
+    "test:curriculum": "node database/validate-curriculum.js",
+    "audit:curriculum-quality": "node database/audit-expanded-curriculum.js",
+    "db:refresh-curriculum": "node database/update-curriculum-content.js"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "^2.0.2",
+    "connect-pg-simple": "^10.0.0",
+    "connect-sqlite3": "^0.9.15",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "knex": "^3.1.0",
+    "multer": "^2.0.2",
+    "pg": "^8.13.1",
+    "sharp": "^0.33.5",
+    "sqlite3": "^5.1.7",
+    "winston": "^3.17.0",
+    "zod": "^3.24.1",
+    "nodemailer": "^6.9.16",
+    "csrf": "^3.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "supertest": "^7.0.0",
+    "vitest": "^2.1.8"
+  }
+}
