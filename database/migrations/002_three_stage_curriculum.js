@@ -10,7 +10,7 @@ async function insertId(query) {\n  const rows = await query.returning('id');\n 
     content: lesson.content,
     sort_order: sortOrder,
     has_quiz: true
-  });
+  }));
   for (const q of lesson.quiz || []) {
     await knex('questions').insert({
       lesson_id: lessonId,
@@ -39,7 +39,7 @@ export async function up(knex) {
           track_id: trackRow.id, slug: seed.slug, title: seed.title,
           description: seed.description, level: seed.level,
           duration_minutes: seed.minutes, sort_order: 0
-        });
+        }));
         for (let mi = 0; mi < seed.modules.length; mi++) {
           const module = seed.modules[mi];
           const moduleId = await insertId(trx('modules').insert({course_id: courseId, title: module.title, description: module.description, sort_order: mi}));
