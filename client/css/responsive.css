@@ -5,3 +5,53 @@
 .mobile-drawer .app-sidebar,.mobile-drawer .course-sidebar{display:flex;border:0;max-height:none;padding:0;background:transparent}.mobile-drawer .course-sidebar{display:block}.mobile-drawer .module-title{cursor:pointer}.mobile-drawer .sidebar-link{display:block}
 @media(max-width:760px){.auth-shell{display:flex;flex-direction:column}.auth-art{display:flex;min-height:230px;height:30vh;max-height:300px;padding:1.2rem}.auth-art blockquote{font-size:1.15rem;max-width:330px}.auth-panel{min-height:auto;padding:2rem 1.4rem 2.5rem}.course-module-heading{align-items:flex-start}.course-module-heading .tag{white-space:nowrap}}
 @media(max-width:760px){.playground{padding:.75rem}.play-tabs{flex-wrap:wrap;align-items:center}.play-tabs>span{display:none}.play-tabs button{font-size:.82rem;padding:.5rem .6rem}.playground-workspace{gap:.75rem}.playground-editor,.playground-result{padding:.75rem}.playground-editor textarea{min-height:230px!important}.playground-result .play-output{min-height:240px}}
+
+/* Mobile dashboard repair: stack content deliberately and prevent desktop card grids from overflowing. */
+@media (max-width:760px){
+  .app-shell,.app-layout,.app-content{min-width:0;width:100%;max-width:100%}
+  .app-content{padding:24px 14px 40px;overflow-x:clip}
+  .app-topbar{gap:10px;padding:0 12px;min-width:0}
+  .app-topbar>*{min-width:0}
+  .app-topbar .wordmark{flex:0 0 auto}
+  .app-topbar input,.app-topbar .topbar-search,.app-topbar .search-wrap{min-width:0;max-width:100%}
+  .dashboard-page-intro{display:flex;align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:22px}
+  .dashboard-page-intro>div{min-width:0;width:100%}
+  .dashboard-page-intro h1{font-size:clamp(2rem,8vw,2.65rem);line-height:1.08;overflow-wrap:anywhere}
+  .dashboard-page-intro p{font-size:.92rem;line-height:1.55}
+  .dashboard-browse-link,.dashboard-section-link{white-space:normal}
+  .dashboard-overview-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:28px}
+  .dashboard-continue-card{width:100%;min-width:0;min-height:260px;padding:24px 20px;border-radius:18px}
+  .dashboard-continue-empty{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+  .dashboard-continue-empty .dashboard-overline{margin-bottom:10px}
+  .dashboard-continue-empty h2{max-width:13ch;font-size:clamp(1.8rem,8vw,2.35rem);line-height:1.08;margin:0 0 12px}
+  .dashboard-continue-empty p{max-width:34ch;font-size:.92rem;line-height:1.55;margin:0 0 16px}
+  .dashboard-continue-empty>a{max-width:100%;line-height:1.45}
+  .dashboard-learning-summary{width:100%;min-width:0;min-height:0;padding:22px 20px}
+  .dashboard-learning-summary h2{font-size:1.8rem;margin:12px 0 22px}
+  .dashboard-summary-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .dashboard-summary-stats strong{font-size:clamp(1.45rem,6vw,1.8rem)}
+  .dashboard-summary-stats span{font-size:.7rem;line-height:1.3}
+  .dashboard-learning-section,.dashboard-recommend-section{width:100%;min-width:0;margin-bottom:28px}
+  .section-heading-row{align-items:flex-end;gap:12px}
+  .section-heading-row>div{min-width:0}
+  .section-heading-row h2{font-size:1.45rem;line-height:1.15}
+  .dashboard-course-list{padding:4px 12px;min-width:0}
+  .dashboard-learning-empty{padding:24px 12px;text-align:center}
+  .dashboard-learning-empty p{line-height:1.5}
+  .dashboard-recommend-grid{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:10px;width:100%;min-width:0}
+  .dashboard-recommend-card{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:12px;width:100%;min-width:0;max-width:100%;padding:10px;position:relative}
+  .dashboard-recommend-image{display:block;width:104px;height:104px;min-width:0}
+  .dashboard-recommend-card>div{min-width:0;overflow-wrap:anywhere}
+  .dashboard-recommend-card h3{font-size:.95rem;line-height:1.25;overflow-wrap:anywhere}
+  .dashboard-recommend-card p{font-size:.75rem}
+}
+@media (max-width:420px){
+  .app-topbar{padding:0 9px;gap:7px}
+  .app-content{padding-left:12px;padding-right:12px}
+  .dashboard-continue-card{min-height:240px;padding:21px 17px}
+  .dashboard-summary-stats{gap:5px}
+  .dashboard-summary-stats span{font-size:.64rem}
+  .dashboard-recommend-card{grid-template-columns:92px minmax(0,1fr);gap:10px}
+  .dashboard-recommend-image{width:92px;height:92px}
+  .section-heading-row{flex-wrap:wrap}
+}
