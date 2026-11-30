@@ -28,13 +28,15 @@ router.post('/signup',authLimiter,async(req,res,next)=>{
     }
 
     const token=randomBytes(24).toString('hex');
-    const [id]=await db('users').insert({
+    const inserted=await db('users').insert({
       email:p.email,
       password_hash:await hash(p.password),
       name:p.name,
       verification_token:token,
       verification_expires:new Date(Date.now()+24*60*60*1000)
-    });
+    }).returning('id');
+    const id=typeof inserted[0]==='object'?inserted[0].id:inserted[0];
+    if(id===undefined||id===null)throw new Error('User creation did not return an ID');
 
     await new Promise((resolve,reject)=>req.session.regenerate(err=>err?reject(err):resolve()));
     req.session.userId=id;
