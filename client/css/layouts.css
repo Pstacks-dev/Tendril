@@ -26,7 +26,7 @@
 .app-sidebar{background:#fff;border-right:1px solid #e8edef;padding:1.4rem 1rem;gap:.35rem}
 .app-sidebar>.eyebrow{padding:.45rem .8rem .8rem;color:#849197;font-size:.68rem;letter-spacing:.12em}
 .sidebar-link{display:flex;align-items:center;gap:.75rem;padding:.78rem .85rem;border-radius:10px;color:#67757c;font-size:.9rem;transition:background .18s,color .18s}
-.sidebar-link:before{content:"";width:7px;height:7px;border:1.6px solid currentColor;border-radius:2px;opacity:.8}
+/* Removed legacy square marker before sidebar icons. */
 .sidebar-link.active,.sidebar-link:hover{background:#eff7f6;color:#176e65}
 .app-content{padding:2rem clamp(1.3rem,2.5vw,2.5rem);background:#f6f8f9}
 .dashboard-welcome{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem}
