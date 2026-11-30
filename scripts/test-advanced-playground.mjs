@@ -17,5 +17,6 @@ assert.match(server,/playground-runtime\.html/);
 assert.match(server,/connect-src 'none'/,'preview blocks general network requests');
 assert.match(routes,/react='',tailwind=''/,'React and Tailwind snippets can be saved');
 assert.match(routes,/assessments\/:id\/submit/,'assessment submission endpoint exists');
-assert.ok(vercel.rewrites.some(r=>r.source.includes('playground-runtime.html')),'Vercel rewrite excludes the runtime HTML file');
-console.log('Advanced playground checks passed: five workspaces, React JSX, Tailwind CDN, runtime sandbox, saved snippets and assessment API.');
+assert.ok(vercel.rewrites.some(r=>r.source==='/api/v1/:path*'&&r.destination==='https://trendril-api.onrender.com/api/v1/:path*'),'Vercel proxies API requests to the Render backend');
+assert.ok(!vercel.rewrites.some(r=>r.destination==='/index.html'&&r.source==='/:path*'),'Vercel SPA fallback does not swallow the static playground runtime HTML');
+console.log('Advanced playground checks passed: five workspaces, React JSX, Tailwind CDN, runtime sandbox, saved snippets, assessment API and Render proxy.');
