@@ -13,15 +13,15 @@ export async function up(knex){
  await knex.transaction(async trx=>{
   for(const trackSeed of tracks){
    let track=await trx('tracks').where({slug:trackSeed.slug}).first();
-   if(!track){const [id]=await trx('tracks').insert(trackSeed);track={id,...trackSeed}}
+   if(!track){const id=await insertId(trx('tracks').insert(trackSeed));track={id,...trackSeed}}
    const seed=courses.find(c=>c.track===trackSeed.slug);if(!seed)continue;
    let course=await trx('courses').where({slug:seed.slug}).first();
-   if(!course){const [id]=await trx('courses').insert({track_id:track.id,slug:seed.slug,title:seed.title,description:seed.description,level:seed.level,duration_minutes:seed.minutes,sort_order:courses.indexOf(seed)});course={id,...seed}}
+   if(!course){const id=await insertId(trx('courses').insert({track_id:track.id,slug:seed.slug,title:seed.title,description:seed.description,level:seed.level,duration_minutes:seed.minutes,sort_order:courses.indexOf(seed)}));course={id,...seed}}
    const expanded=expandCourse(seed);const existing=await trx('modules').where({course_id:course.id}).orderBy('sort_order');
    if(existing.length!==0&&existing.length!==3&&existing.length!==5)throw new Error(`${seed.track} has an unexpected ${existing.length}-module structure`);
    for(let mi=0;mi<expanded.length;mi++){
     let module=existing.length===3&&[0,2,4].includes(mi)?existing[[0,2,4].indexOf(mi)]:existing.length===5?existing[mi]:null;
-    if(!module){const [id]=await trx('modules').insert({course_id:course.id,title:expanded[mi].title,description:expanded[mi].description,sort_order:mi});module={id}}
+    if(!module){const id=await insertId(trx('modules').insert({course_id:course.id,title:expanded[mi].title,description:expanded[mi].description,sort_order:mi}));module={id}}
     await trx('modules').where({id:module.id}).update({course_id:course.id,title:expanded[mi].title,description:expanded[mi].description,sort_order:mi});
     for(let li=0;li<expanded[mi].lessons.length;li++){
      const lesson=expanded[mi].lessons[li];const found=await trx('lessons').where({module_id:module.id,slug:lesson.slug}).first();
@@ -34,10 +34,10 @@ export async function up(knex){
    for(const module of ordered){
     const lessons=await trx('lessons').where({module_id:module.id}).orderBy('sort_order');
     if(lessons.length<15)throw new Error(`${seed.track}/${module.title} has only ${lessons.length} lessons`);
-    const [assessmentId]=await trx('assessments').insert({course_id:course.id,module_id:module.id,type:'module_test',title:`${module.title} · Final Test`,pass_percentage:70});
+    const assessmentId=await insertId(trx('assessments').insert({course_id:course.id,module_id:module.id,type:'module_test',title:`${module.title} · Final Test`,pass_percentage:70}));
     for(let i=0;i<10;i++){const q=await trx('questions').where({lesson_id:lessons[i].id}).orderBy('id').first();if(!q)throw new Error(`Missing quiz question for ${seed.track}/${lessons[i].title}`);await trx('assessment_questions').insert({assessment_id:assessmentId,prompt:q.prompt,options:q.options,correct_index:q.correct_index,explanation:q.explanation,sort_order:i})}
    }
-   const [examId]=await trx('assessments').insert({course_id:course.id,module_id:null,type:'final_exam',title:`${seed.title} · Final Exam`,pass_percentage:70});let examOrder=0;
+   const examId=await insertId(trx('assessments').insert({course_id:course.id,module_id:null,type:'final_exam',title:`${seed.title} · Final Exam`,pass_percentage:70}));let examOrder=0;
    for(const module of ordered){const lessons=await trx('lessons').where({module_id:module.id}).orderBy('sort_order');for(let i=0;i<6;i++){const q=await trx('questions').where({lesson_id:lessons[i+9].id}).orderBy('id').first();await trx('assessment_questions').insert({assessment_id:examId,prompt:q.prompt,options:q.options,correct_index:q.correct_index,explanation:q.explanation,sort_order:examOrder++})}}
    const duration=await trx('lessons').join('modules','lessons.module_id','modules.id').where('modules.course_id',course.id).sum({minutes:'lessons.duration_minutes'}).first();
    await trx('courses').where({id:course.id}).update({track_id:track.id,title:seed.title,description:seed.description,level:seed.level,duration_minutes:Number(duration.minutes||0)});
