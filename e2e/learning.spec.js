@@ -1,11 +1,17 @@
 import {test,expect} from '@playwright/test';
 test('learner can sign up, enroll, finish a lesson, earn a badge and update profile',async({page})=>{
  const email=`e2e-${Date.now()}@example.com`;
+ page.on('console',msg=>console.log('BROWSER CONSOLE',msg.type(),msg.text()));
+ page.on('pageerror',err=>console.log('BROWSER PAGEERROR',err.message));
+ page.on('requestfailed',req=>console.log('BROWSER REQUESTFAILED',req.url(),req.failure()?.errorText));
+ page.on('response',res=>{if(res.url().includes('/courses')||res.url().includes('/js/app.js'))console.log('BROWSER RESPONSE',res.status(),res.url())});
  await page.goto('/signup');await page.getByLabel('Display name').fill('E2E Learner');await page.getByLabel('Email address').fill(email);await page.getByLabel('Password').fill('a-very-long-password');await page.getByRole('button',{name:/Create account/}).click();await expect(page).toHaveURL(/dashboard/);
  const coursesResponse=await page.request.get('/api/v1/courses');
  console.log('E2E courses API status:',coursesResponse.status());
  console.log('E2E courses API response:',(await coursesResponse.text()).slice(0,2500));
- await page.goto('/courses');
+ const navResponse=await page.goto('/courses');
+ console.log('E2E courses navigation:',navResponse?.status(),page.url(),(await navResponse?.text()||'').slice(0,600));
+ await page.waitForTimeout(1200);
  console.log('E2E courses page:',(await page.locator('body').innerText()).slice(0,1800));
  await expect(page.getByRole('heading',{name:'Choose what to build.'})).toBeVisible();
  await expect(page.getByRole('link',{name:/Enroll/}).first()).toBeVisible();
