@@ -13,8 +13,8 @@ test('learner can sign up, enroll, finish a lesson, earn a badge and update prof
  console.log('E2E courses navigation:',navResponse?.status(),page.url(),(await navResponse?.text()||'').slice(0,600));
  await page.waitForTimeout(1200);
  console.log('E2E courses page:',(await page.locator('body').innerText()).slice(0,1800));
- await expect(page.getByRole('heading',{name:'Courses'})).toBeVisible();
- await expect(page.getByRole('link',{name:/Enroll/}).first()).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Courses',exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:/Explore course/}).first()).toBeVisible();
  await page.getByRole('link',{name:/Enroll/}).first().click();await page.getByRole('button',{name:/Enroll in this course/}).click();await page.waitForLoadState('domcontentloaded');await page.getByRole('link',{name:/Continue learning/}).first().click();
  await expect(page.locator('.lesson-main h1')).toBeVisible();await page.getByRole('button',{name:/Mark complete/}).click();await expect(page.getByText(/Lesson completed/)).toBeVisible();
  await page.goto('/profile');await expect(page.getByText('First lesson').first()).toBeVisible();await expect(page.getByText('Lessons finished').first()).toBeVisible();await page.getByLabel('Display name').fill('E2E Builder');const profileUpdate=page.waitForResponse(r=>r.url().endsWith('/api/v1/account/profile')&&r.request().method()==='PATCH');await page.getByRole('button',{name:'Save profile'}).click();expect((await profileUpdate).status()).toBe(200);await expect(page.locator('#display-name')).toHaveValue('E2E Builder');
