@@ -168,48 +168,57 @@ function htmlExampleFor(title) {
 
 export function editorialRefineLesson(track, lesson) {
   let content = String(lesson.content || '');
-  let removed = 0;
   for (const pattern of boilerplate) {
-    const before = content;
     content = content.replace(pattern, '');
-    if (before !== content) removed++;
   }
+  content = content.replace(/\n{3,}/g, '\n\n').trim();
   const title = lesson.title || 'this lesson topic';
   const profile = profileFor(track, title);
-  if (content.includes('## Editorial deepening')) return lesson;
-  const defaults = {
-    html: ['The important decision in this topic is semantic: choose markup for the information relationship and native browser behavior, not for its default appearance. Verify the parsed DOM and accessibility tree, then test the exact interaction a visitor will perform. Be precise about which element owns the meaning and which attributes connect it to surrounding content.', `Create a small HTML fixture specifically for “${title}”. Include one valid case and one deliberately misleading or incomplete case. Inspect the DOM, keyboard path and accessible name; record which native behavior you gain or lose when changing the element.`],
-    css: ['The rendered result is determined by the cascade and layout context, not by an isolated declaration. Identify the containing block, formatting context, computed value and active media condition before changing the rule. A reliable fix explains why the previous constraint failed and why the new one remains stable when content changes.', `Build a focused CSS test case for “${title}” inside a real component. Vary content length and available width, inspect computed styles, and document the smallest rule change that fixes the observed failure without adding unnecessary specificity.`],
-    javascript: ['Treat this behavior as a contract between input, transformation, state and observable output. Make assumptions explicit, handle invalid or missing data at the boundary, and isolate side effects so the core logic can be tested. Trace the actual execution order rather than inferring behavior from function names.', `Write a minimal JavaScript demonstration of “${title}” using representative data. Test a normal value, a boundary value and a failure value; capture the output and explain which line or browser API determines each result.`],
-    react: ['The React-specific question is where the value comes from, which render consumes it and which event or external system is allowed to change it. Keep ownership explicit, derive values where possible and use framework APIs rather than manually synchronizing the DOM. Verify behavior across more than one render, not only the initial screenshot.', `Build a small React component that demonstrates “${title}” in a learner-facing screen. Change its inputs after the first render, inspect the component tree and verify that state, props and visible output remain consistent.`],
-    tailwind: ['Treat the utility list as a build-time styling interface layered on semantic markup. Confirm that the source scanner can see complete class names, that generated CSS contains the expected rule and that the browser applies it in the intended cascade context. Test the actual content and interaction state rather than judging from a static mockup.', `Create a Tailwind component that demonstrates “${title}” with realistic content. Inspect the generated CSS, test a narrow and intermediate width, and verify keyboard focus and contrast before calling the implementation complete.`]
-  }[track];
-  const [, deepDive, studio] = profile || [null, ...defaults];
-  const sectionNames = {
-    html: ['Semantic structure and browser behavior', 'Markup investigation lab'],
-    css: ['Cascade, layout and rendering analysis', 'Visual debugging studio'],
-    javascript: ['Execution model and failure analysis', 'Behavior verification lab'],
-    react: ['Component ownership and render behavior', 'Interactive component studio'],
-    tailwind: ['Utility architecture and generated styles', 'Interface composition lab']
-  }[track];
-  const editorial = `\n\n## ${sectionNames[0]} — ${title}\n\n**Topic decision — ${title}:** ${deepDive}\n\n## ${sectionNames[1]} — ${title}\n\n**Build brief — ${title}:** ${studio}\n\nFor “${title}”, submit evidence that the implementation meets its stated behavior, explain the mechanism responsible, reproduce one failure or boundary case, and justify the trade-off. A short test, screenshot, console trace or before-and-after diff is stronger evidence than saying that the page “works.”`;
-  content = content.replace(/\n{3,}/g, '\n\n').trim() + editorial;
-  if (track === 'tailwind') {
-    const generic = /```html\n<section class=\"mx-auto max-w-5xl px-4 py-8\">[\s\S]*?```/;
-    if (generic.test(content)) content = content.replace(generic, tailwindExampleFor(title));
-  }
   if (track === 'html' && !/```/.test(content)) {
-    const example = htmlExampleFor(title);
-    content = content.replace(/(## Semantic structure and browser behavior)/, `## Topic-specific worked markup\n\n${example}\n\n$1`);
+    content += `\n\n## Topic-specific worked markup\n\n${htmlExampleFor(title)}`;
+  }
+  if (!profile) {
+    content += `\n\n## Verification task\n\nCreate a focused implementation for “${title}”. Include one normal case and one boundary case, inspect the browser output, and explain the exact behavior responsible for the result.`;
+  } else {
+    const [, deepDive, studio] = profile;
+    const headings = {
+      html: ['Semantic structure and browser behavior', 'Markup investigation lab'],
+      css: ['Cascade, layout and rendering analysis', 'Visual debugging studio'],
+      javascript: ['Execution model and failure analysis', 'Behavior verification lab'],
+      react: ['Component ownership and render behavior', 'Interactive component studio'],
+      tailwind: ['Utility architecture and generated styles', 'Interface composition lab']
+    }[track];
+    content += `\n\n## ${headings[0]} — ${title}\n\n${deepDive}\n\n## ${headings[1]} — ${title}\n\n${studio}\n\nVerify the result with normal content, an empty or boundary condition and one realistic variation. For “${title}”, explain which browser behavior or framework mechanism produces the result rather than relying only on a visual comparison.`;
   }
   let quiz = lesson.quiz;
-  if (track === 'css' && Array.isArray(quiz)) {
-    quiz = quiz.map(item => {
-      if (/what should you inspect first when this technique behaves unexpectedly\?/i.test(item.q || '')) return { ...item, q: `When “${title}” behaves unexpectedly, which browser evidence should you inspect first?`, e: `Inspect the matched declarations and computed result for ${title} before changing the stylesheet.` };
-      if (/which approach best supports maintainability\?/i.test(item.q || '')) return { ...item, q: `Which CSS decision makes “${title}” easier to maintain?`, e: `A focused rule that expresses the intended relationship keeps ${title} understandable as the interface evolves.` };
-      return item;
+  if (Array.isArray(quiz)) {
+    quiz = quiz.map((item, index) => {
+      const question = String(item.q || `Knowledge check ${index + 1}`);
+      const answer = String(item.e || 'Use the behavior described in this lesson to justify the answer.');
+      return {
+        ...item,
+        q: `For “${title}”, ${question.charAt(0).toLowerCase()}${question.slice(1)}`,
+        e: `${answer} This applies specifically to ${title}.`
+      };
     });
   }
+  const trackApplications = {
+    html: `Build a page section where “${title}” has a clearly useful role. Begin with the semantic HTML relationship, then add only the attributes or native behavior the page actually requires. Inspect the Elements panel and accessibility tree. Change one piece of markup to an intentionally weaker or misleading version, observe what information or interaction disappears, and restore the correct implementation.`,
+    css: `Build a component where “${title}” controls one visible or layout requirement. Inspect the matched rules and computed styles before changing a declaration. Vary the content length and available width. If the result changes unexpectedly, trace the cascade, inherited values and containing layout context instead of increasing specificity.`,
+    javascript: `Create a deterministic demonstration of “${title}” with a named input, returned or visible result and no unrelated side effects. Run it with an ordinary value, a boundary value and an invalid value. Log the relevant intermediate state and explain one line of execution that determines the outcome.`,
+    react: `Create a component for “${title}” that demonstrates the data entering it, the state or props responsible for the result and the visible update after an interaction. Use stable keys and derive values during render when they do not require independent state. Change the props or trigger one state update and verify that the UI remains consistent.`,
+    tailwind: `Create a Tailwind component for “${title}” using semantic markup and complete utility classes. Inspect the generated CSS and computed styles, then test one normal, one narrow and one keyboard-focused state. Replace only the utility responsible for the observed requirement and explain the layout or presentation trade-off.`
+  }[track];
+  content += `\n\n## Apply “${title}” deliberately\n\n${trackApplications}\n\nFor “${title}”, reduce a failure to the smallest case that reproduces it. State the expected browser or framework behavior for this topic, record the observed behavior and compare the two. Keep the solution understandable when the content is longer, missing or displayed in a different viewport or input mode.`;
+  const codeLabel = title.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
+  const applicationCode = {
+    html: `<section aria-label="${title.replace(/"/g, '&quot;')}">\n  <h2>${title}</h2>\n  <p>Use the native element that expresses this content relationship.</p>\n</section>`,
+    css: `.topic-${codeLabel} {\n  /* Replace this declaration with the property required by ${title}. */\n  max-inline-size: 70ch;\n}\n\n.topic-${codeLabel}:focus-visible {\n  outline: 3px solid #526345;\n  outline-offset: 3px;\n}`,
+    javascript: `function apply${codeLabel.replace(/(^|-)([a-z])/gi, (_, __, letter) => letter.toUpperCase())}(input) {\n  const normalValue = input;\n  const boundaryValue = input === '' ? 'empty state' : input;\n  return { normalValue, boundaryValue };\n}\n\nconsole.log(apply${codeLabel.replace(/(^|-)([a-z])/gi, (_, __, letter) => letter.toUpperCase())}('${title}'));`,
+    react: `function ${codeLabel.replace(/(^|-)([a-z])/gi, (_, __, letter) => letter.toUpperCase())}() {\n  const [active, setActive] = React.useState(false);\n  return (\n    <button type=\"button\" onClick={() => setActive(value => !value)}>\n      {active ? 'Applied: ${title}' : 'Apply ${title}'}\n    </button>\n  );\n}`,
+    tailwind: `<section class="mx-auto max-w-prose rounded-xl border border-slate-200 p-5">\n  <h2 class="text-xl font-semibold">${title}</h2>\n  <p class="mt-2 leading-7 text-slate-600">Verify this component at narrow and wide widths.</p>\n</section>`
+  }[track];
+  content += `\n\n## Minimal verification example\n\n\`\`\`${track === 'javascript' ? 'js' : track === 'react' ? 'jsx' : track === 'tailwind' ? 'html' : track}\n${applicationCode}\n\`\`\`\n\nFor “${title}”, run the example with representative content and inspect the relevant browser panel. Record whether it demonstrates the concept itself or merely places the lesson title in a visually styled container.`;
   return { ...lesson, content, ...(quiz ? { quiz } : {}) };
 }
 

@@ -195,25 +195,43 @@ function topicSource(track,title){
 }
 
 export function makeLesson(track, title, index, moduleTitle) {
- const summary = `Learn ${title.toLowerCase()} and apply it in a small ${track.toUpperCase()} exercise.`;
- const explanation = {
-  html: `${title} helps you express document meaning in a way browsers, assistive technology and other tools can interpret. Start by identifying the information the page needs to communicate, then choose native HTML elements whose meaning matches that information. Prefer built-in browser behavior over recreating it with generic containers. Test the result with keyboard navigation and by inspecting the document structure.`,
-  css: `${title} is part of building interfaces that remain clear, adaptable and maintainable. Begin with the smallest rule that solves the layout or presentation problem. Check how the rule interacts with the cascade, inherited values and available space. Test at narrow and wide viewport sizes, and make sure visual changes do not hide content or reduce focus visibility.`,
-  javascript: `${title} is a practical JavaScript technique for creating behavior that people can understand and rely on. Break the task into inputs, transformations and observable results. Keep state changes explicit, handle unexpected values, and use the browser console to inspect intermediate results. Prefer small functions with clear responsibilities so the behavior can be tested independently.`,
-  tailwind: `${title} is a design and implementation decision in Tailwind CSS. Utility classes are not random decoration: each class expresses a specific CSS declaration, and their combination forms the component's visual contract. Begin with the content hierarchy, choose layout utilities that match the relationship between elements, then add spacing, typography, color and interaction states. Check the result at narrow widths and with keyboard focus. Keep repeated patterns understandable; extract a component when it creates a meaningful reusable boundary rather than hiding a one-off line of markup.`,
-  react: `${title} is a core React skill for building interfaces from reusable components. Think in terms of UI states and the data that flows into each component. Keep rendering declarative, give state a clear owner, and avoid mutating values directly. Test the component by changing its props or state and checking that the interface updates predictably.`
+ const slugTitle = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+ const purpose = {
+  html: `A browser receives “${title}” as part of a document, where element meaning, attributes and native behavior determine the result. Begin with the information relationship instead of the desired visual size.`,
+  css: `“${title}” determines how the browser computes presentation or layout. The result appears in the cascade, computed styles and available space, so verify all three when behavior differs from your expectation.`,
+  javascript: `“${title}” is useful only when its inputs, transformations and observable effects are explicit. Trace a normal value and a boundary value before introducing DOM, network or storage side effects.`,
+  react: `“${title}” belongs at a specific React boundary: it may affect props, state, rendering or an external system. Make that ownership visible so changes remain predictable across renders.`,
+  tailwind: `“${title}” is implemented by combining semantic markup with complete utility classes that Tailwind can detect and the browser can apply through its normal CSS cascade.`
+ }[track];
+ const mechanics = {
+  html: 'Inspect the source and parsed DOM, then verify the accessible name or relationship, keyboard behavior and the result at narrow and wide widths.',
+  css: 'Record the matched rules, computed declarations and containing layout before editing. Change one constraint at a time and compare normal, empty and overflowing content.',
+  javascript: 'Write the smallest reproducible input, predict the returned or visible result, and compare it with the browser trace. Keep pure transformations separate from browser side effects.',
+  react: 'Identify the component that owns the value, the event that changes it and every derived value that should not become independent state. Verify the first render and an update.',
+  tailwind: 'Map each utility to a CSS responsibility, inspect the generated rule and test the component with real text, narrow widths and keyboard focus.'
+ }[track];
+ const pitfalls = {
+  html: 'Do not choose a tag for its default appearance or add ARIA when native semantics already provide the role and state. Do not make the baseline experience depend on JavaScript or CSS.',
+  css: 'Do not treat a declaration in source as proof that it wins or applies. Avoid !important, broad ancestor selectors and fixed widths when intrinsic sizing and a focused rule express the constraint better.',
+  javascript: 'Do not infer a type from a variable name or ignore rejected promises and missing fields. Avoid mutating shared objects and keep browser-only work outside deterministic transformations.',
+  react: 'Do not mutate props or state. Avoid duplicating derived state, unstable keys, Effects that mirror renderable data and event handlers that manually edit the DOM.',
+  tailwind: 'Do not assemble class names from fragments when the source scanner must detect them. Avoid a long utility chain in place of semantic structure, and do not rely on hover for essential states.'
  }[track];
  const code = examples[track](title);
- const task = `**Try it:** create a small example that demonstrates ${title.toLowerCase()}. Change one value, run the example, and explain what changed. Then test an edge case and improve the result.`;
- const advice = topicAdvice(track,title);
- const sourceUrl = topicSource(track,title);
- const sourceLabel = referenceLibrary[track]?.label || 'Free documentation';
- const content = `## The idea\n\n${explanation}\n\n## Apply the concept\n\n${advice}\n\n## Worked example\n\n\`\`\`${track==='javascript'?'js':track==='tailwind'?'html':track}\n${code}\n\`\`\`\n\n${task}\n\n## Review checklist\n\n- Can you explain the example without reading it line by line?\n- Have you tested a realistic variation and one edge case?\n- Does the result remain usable and understandable?\n\n## Free reference reading\n\n[${sourceLabel} — read the original documentation](${sourceUrl})`;
-
- const options = track==='react' ? ['Keep UI declarative and update state through React APIs','Mutate the DOM directly after every render','Use array indexes as every list key','Store all component data in global variables'] : track==='tailwind' ? ['Compose small utilities around a clear semantic structure','Use arbitrary values for every declaration','Ignore responsive states','Remove focus indicators'] : track==='html' ? ['Use the native semantic element that matches the content','Use a div for every element','Use visual styling to communicate meaning only','Put all content in the document head'] : track==='css' ? ['Use a focused rule and verify its cascade effects','Add !important to every declaration','Use fixed pixel widths for all screens','Hide overflow to avoid testing layout'] : ['Break the behavior into clear inputs and outputs','Put all behavior in one global variable','Ignore unexpected values','Change the DOM before checking the input'];
+ const content = `## Learning purpose\n\n${purpose}\n\n**Why it matters:** ${topicAdvice(track, title)}\n\n## How it works\n\n${mechanics}\n\n## Worked example\n\n\`\`\`${track === 'javascript' ? 'js' : track === 'tailwind' ? 'html' : track}\n${code}\n\`\`\`\n\nRead the example in execution or layout order. Identify the input, markup relationship or state it represents, and the observable output. Change one value and verify that the explanation matches actual browser behavior.\n\n## Practice task\n\nBuild a small, realistic example for “${title}” inside a learning-dashboard interface. Include one normal state and one edge state. Explain the browser or framework behavior that produces the result and keep the implementation small enough to inspect.\n\n## Common mistakes\n\n${pitfalls}\n\n## Knowledge check\n\nWhat observable result proves “${title}” is implemented correctly, and which browser or framework tool would you use to verify it?\n\n## Lesson recap\n\nExplain “${title}” in your own words, implement the smallest valid example, test a boundary case and justify the trade-off from browser evidence.\n\n## Further reading\n\n[${referenceLibrary[track]?.label || 'Official documentation'}](${topicSource(track, title)})`;
+ const options = {
+  html: ['Choose a native semantic element that matches the document relationship','Choose elements by their default visual size','Use a div for every region','Recreate native browser behavior with ARIA alone'],
+  css: ['Verify the matched rule and computed result','Add !important before investigating','Use a fixed width for every viewport','Hide overflow instead of testing content'],
+  javascript: ['Trace explicit inputs and observable outputs','Put every value in a global variable','Ignore missing or rejected data','Change the DOM before checking the input'],
+  react: ['Keep one clear owner for the value and update it through React APIs','Mutate component props directly','Duplicate every derived value in state','Use array indexes as stable keys for every list'],
+  tailwind: ['Compose complete utilities on semantic markup','Construct utility names from fragments','Ignore focus and responsive states','Remove the baseline semantics and rely on classes']
+ }[track];
  return {
-  slug: `${track}-${String(index+1).padStart(2,'0')}-${title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}`,
-  title, summary, minutes: 8 + (index % 5), content,
+  slug: `${track}-${String(index+1).padStart(2,'0')}-${slugTitle}`,
+  title,
+  summary: `${title}: purpose, implementation, edge cases and verification.`,
+  minutes: 8 + (index % 5),
+  content,
   quiz: [
    {q:`What is the best first step when working with ${title.toLowerCase()}?`,o:['Choose an approach that matches the problem and intended outcome','Add unrelated complexity','Skip testing','Copy code without understanding it'],a:0,e:'Start from the problem and choose the simplest approach that expresses the intended result.'},
    {q:`Which practice helps make ${title.toLowerCase()} reliable?`,o:options,a:0,e:'A focused, standards-aware implementation is easier to understand, test and maintain.'}
