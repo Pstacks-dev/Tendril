@@ -18,7 +18,8 @@
     "test:playground": "node scripts/test-playground.mjs",
     "test:curriculum": "node database/validate-curriculum.js",
     "audit:curriculum-quality": "node database/audit-expanded-curriculum.js",
-    "db:refresh-curriculum": "node database/update-curriculum-content.js"
+    "db:refresh-curriculum": "node database/update-curriculum-content.js",
+    "wikipedia:import": "node scripts/import-wikipedia.js"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.0.2",
