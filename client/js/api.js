@@ -1,7 +1,18 @@
 let csrfToken='';
 
+async function fetchWithTimeout(url,options={},timeoutMs=15000){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),timeoutMs);
+  try{
+    return await fetch(url,{...options,signal:controller.signal});
+  }catch(error){
+    if(error.name==='AbortError')throw new Error('The server took too long to respond. Check your connection and try again.');
+    throw error;
+  }finally{clearTimeout(timer)}
+}
+
 async function refreshCsrf(){
-  const response=await fetch('/api/v1/csrf',{credentials:'same-origin',cache:'no-store'});
+  const response=await fetchWithTimeout('/api/v1/csrf',{credentials:'same-origin',cache:'no-store'});
   if(!response.ok)throw new Error('Your session could not be refreshed. Reload the page and sign in again.');
   const data=await response.json();
   if(!data.csrfToken)throw new Error('The server did not provide a security token. Reload the page and try again.');
@@ -17,7 +28,7 @@ async function send(path,options,method){
     ...(options.headers||{})
   };
   if(!isSafeMethod(method))headers['CSRF-Token']=csrfToken;
-  return fetch(`/api/v1${path}`,{
+  return fetchWithTimeout(`/api/v1${path}`,{
     credentials:'same-origin',
     cache:'no-store',
     ...options,
@@ -44,7 +55,11 @@ export async function api(path,options={}){
   if(!response.ok)throw new Error(data?.error?.message||'The request could not be completed.');
 
   // Login/signup regenerate the session, which also replaces its CSRF secret.
-  if(path==='/auth/login'||path==='/auth/signup')await refreshCsrf();
+  if(path==='/auth/login'||path==='/auth/signup'){
+    // Authentication already succeeded. A failed token refresh must not
+    // leave the submit button spinning or make a successful login look failed.
+    try{await refreshCsrf()}catch{csrfToken=''}
+  }
   if(path==='/auth/logout')csrfToken='';
   return data;
 }
