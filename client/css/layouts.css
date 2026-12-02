@@ -409,3 +409,18 @@
 .textbook-navigation-next .btn{background:var(--ink);color:var(--card);border-radius:8px;padding:12px 18px}
 @media(max-width:900px){.textbook-layout{grid-template-columns:250px minmax(0,1fr)}.textbook-main{padding:28px 20px 50px}}
 @media(max-width:680px){.textbook-layout{grid-template-columns:1fr}.textbook-sidebar{position:relative;top:auto;height:auto;max-height:340px;border-right:0;border-bottom:1px solid var(--line);padding:16px}.textbook-course-heading{padding-bottom:14px}.textbook-module{padding:12px 0 8px}.textbook-module-lessons{grid-template-columns:1fr}.textbook-main{padding:24px 14px 42px}.textbook-paper{padding:22px 19px}.textbook-navigation{align-items:flex-start;flex-direction:column}.textbook-navigation-next{width:100%;justify-items:stretch;text-align:left}.textbook-navigation-next .btn{width:100%;justify-content:center}.textbook-navigation-next small{max-width:none}}
+
+
+/* Dashboard layout repair: keep hero copy together and course cards in a stable grid. */
+.dashboard-continue-card{align-items:center;min-width:0}
+.dashboard-continue-content{position:relative;z-index:1;width:min(100%,560px);display:flex;flex-direction:column;align-items:flex-start}
+.dashboard-continue-empty{background:#20221b}
+.dashboard-continue-empty:after{background:linear-gradient(90deg,rgba(18,20,16,.88) 0%,rgba(18,20,16,.62) 58%,rgba(18,20,16,.12) 100%)}
+.dashboard-continue-empty .dashboard-continue-image{background-size:cover;background-position:center 48%;transform:scale(1.01)}
+.dashboard-recommend-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.dashboard-recommend-card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;overflow:hidden;min-width:0;min-height:0}
+.dashboard-recommend-image{display:block;width:100%;height:clamp(150px,16vw,205px);flex:0 0 auto;border-radius:0;background-size:cover;background-position:center}
+.dashboard-recommend-card>div{padding:15px 16px 17px;min-width:0}
+.dashboard-recommend-card h3{overflow-wrap:anywhere}
+@media(max-width:900px){.dashboard-recommend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.dashboard-continue-card{min-height:280px;padding:22px}.dashboard-continue-empty:after{background:linear-gradient(90deg,rgba(18,20,16,.82),rgba(18,20,16,.42))}.dashboard-recommend-grid{grid-template-columns:1fr}.dashboard-recommend-image{height:190px}.dashboard-page-intro{align-items:flex-start}.dashboard-browse-link{white-space:normal}}
