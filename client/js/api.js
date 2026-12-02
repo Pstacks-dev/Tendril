@@ -58,7 +58,7 @@ export async function api(path,options={}){
   if(path==='/auth/login'||path==='/auth/signup'){
     // Authentication already succeeded. A failed token refresh must not
     // leave the submit button spinning or make a successful login look failed.
-    try{await refreshCsrf()}catch{csrfToken=''}
+    refreshCsrf().catch(()=>{csrfToken=''})
   }
   if(path==='/auth/logout')csrfToken='';
   return data;
