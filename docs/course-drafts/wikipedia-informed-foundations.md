@@ -411,3 +411,116 @@ Build a small course catalogue with three course cards. Each card should receive
 **Recap:** You can build a React interface from reusable components, describe UI with JSX, pass data with props, update information with state, and render arrays as keyed lists.
 
 **Further reading:** React documentation — [Quick Start](https://react.dev/learn) and [Describing the UI](https://react.dev/learn/describing-the-ui).
+
+
+# Tailwind CSS — Beginner Foundations
+
+## Learning outcomes
+Explain utility-first CSS, read common Tailwind classes, build a responsive component, apply interaction states, and debug missing styles.
+
+## 1. What Tailwind CSS is
+Tailwind CSS is a utility-first CSS framework. Instead of writing a new stylesheet class for every design decision, you compose small, single-purpose utility classes directly in HTML or component markup. For example, **p-4** adds padding, **bg-lime-100** sets a background, **rounded-lg** rounds corners, and **font-semibold** changes font weight.
+
+Tailwind does not replace CSS. It gives you a consistent vocabulary for applying CSS properties. You still need to understand layout, spacing, typography, colour, and the box model.
+
+~~~html
+<article class="rounded-xl bg-white p-6 shadow-md">
+  <h2 class="text-xl font-semibold text-slate-900">Web development</h2>
+  <p class="mt-2 text-slate-600">Learn by building and testing small projects.</p>
+</article>
+~~~
+
+## 2. Common utility groups
+- **Spacing:** p-4, px-6, mt-3, gap-4.
+- **Typography:** text-lg, font-semibold, leading-relaxed, text-center.
+- **Colour:** bg-slate-900, text-white, border-slate-200.
+- **Sizing:** w-full, max-w-xl, min-h-screen.
+- **Effects:** rounded-xl, border, shadow-md.
+- **Layout:** flex, grid, items-center, justify-between.
+
+The number is a value from Tailwind's spacing or design scale; it is not automatically a number of pixels.
+
+## 3. Set up Tailwind in Vite
+Use the installation method that matches your build tool. The current Tailwind v4 Vite setup uses its Vite plugin:
+
+~~~bash
+npm install tailwindcss @tailwindcss/vite
+~~~
+
+In vite.config.js:
+
+~~~js
+import { defineConfig } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({
+  plugins: [tailwindcss()],
+})
+~~~
+
+In your CSS entry file:
+
+~~~css
+@import "tailwindcss";
+~~~
+
+Start the project with its normal development command. Tailwind scans source files for class names and generates the CSS needed by those classes. The Play CDN is useful for experiments, but it is documented as development-only; do not use it as the production installation for a real application.
+
+## 4. Flexbox and Grid
+Tailwind utilities map to familiar CSS layout concepts:
+
+~~~html
+<div class="flex items-center justify-between gap-4">
+  <span class="font-semibold">My courses</span>
+  <button class="rounded-full bg-slate-900 px-4 py-2 text-white">View all</button>
+</div>
+~~~
+
+**flex** enables Flexbox, **items-center** aligns items on the cross axis, **justify-between** distributes space between items, and **gap-4** adds space between children. For card layouts, combine **grid**, **grid-cols-1**, and responsive column utilities.
+
+## 5. Responsive design
+An unprefixed utility is the small-screen starting point. A breakpoint prefix applies an override at that breakpoint and above:
+
+~~~html
+<section class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+  <!-- course cards -->
+</section>
+~~~
+
+This starts with one column, changes to two at the medium breakpoint, and three at the large breakpoint. Build from the narrow layout first, then add wider-screen changes only when the content needs them.
+
+## 6. Interaction states
+State variants style an element during interaction:
+
+~~~html
+<button class="rounded-lg bg-slate-900 px-5 py-3 text-white hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:cursor-not-allowed disabled:opacity-50">
+  Save changes
+</button>
+~~~
+
+**hover:** applies while a pointer is over the button. **focus-visible:** helps keyboard users see which control is focused. **disabled:** styles a control that cannot currently be used. Keep focus indicators visible.
+
+## 7. Arbitrary values and debugging
+Tailwind supports bracket notation for values outside its standard scale, such as **w-[37rem]** or **bg-[#123456]**. Prefer built-in theme values when they are close enough.
+
+Common problems:
+- A class has no effect: check spelling and confirm the file is included in source detection.
+- A class is assembled dynamically: Tailwind may not detect it. Use complete class strings or a mapping of complete class names.
+- The layout breaks on mobile: check unprefixed utilities before breakpoint overrides.
+- Items are not aligned: confirm Flexbox or Grid is enabled.
+- Keyboard focus is hard to see: add a visible focus-visible treatment.
+
+## Practice task
+Create a responsive course-card grid with three cards. Each card needs a title, short description, and button. Show one card per row on small screens, two on medium screens, and three on wide screens. Add hover and keyboard-focus styles.
+
+**Acceptance criteria:** use utility classes for spacing, typography, colour, borders, and shadows; use a mobile-first grid; keep buttons keyboard accessible; and avoid horizontal scrolling on narrow screens.
+
+## Knowledge check
+1. What does utility-first mean? A. Building a page from small single-purpose classes B. Writing all styles inline C. Removing CSS D. Using only JavaScript. **Answer: A.** Each utility applies a focused styling decision.
+2. What does md:grid-cols-2 mean? A. Always show two columns B. Show two columns from the medium breakpoint upward C. Hide the grid D. Add two rows. **Answer: B.**
+3. Which variant styles keyboard-visible focus? A. hover: B. focus-visible: C. disabled: D. dark:. **Answer: B.**
+4. Why should complete class names be present in source files? A. Tailwind can detect and generate their CSS B. To make HTML valid C. To load images D. To create database records. **Answer: A.**
+
+**Recap:** Tailwind CSS provides utility classes for styling. Combine them to create components, use responsive prefixes for layouts, add state variants for interaction, and use CSS knowledge to debug.
+
+**Further reading:** [Tailwind CSS installation](https://tailwindcss.com/docs/installation/using-vite), [Utility classes](https://tailwindcss.com/docs/styling-with-utility-classes), and [Responsive design](https://tailwindcss.com/docs/responsive-design).
