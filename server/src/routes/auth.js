@@ -41,23 +41,29 @@ router.post('/signup',authLimiter,async(req,res,next)=>{
     await new Promise((resolve,reject)=>req.session.regenerate(err=>err?reject(err):resolve()));
     req.session.userId=id;
 
-    const emailSent=await sendAccountMail(
+    // Do not make account creation depend on SMTP availability. Render's
+    // free service can experience slow outbound SMTP connections; sending the
+    // verification email in the request path caused the browser to time out
+    // after the user had already been inserted successfully.
+    res.status(201).json({
+      user:{id,email:p.email,name:p.name,emailVerified:false},
+      emailVerificationPending:true,
+      message:'Account created successfully. You can start learning now; check your email for verification instructions.'
+    });
+
+    // Deliver verification asynchronously. If SMTP is unavailable, clear the
+    // unusable token so the account remains usable and can request a new link.
+    sendAccountMail(
       p.email,
       'Verify your Trendril email',
       `Welcome to Trendril, ${p.name}. Verify your email: ${process.env.APP_ORIGIN||'http://localhost:3000'}/verify-email?token=${token}`
-    );
-
-    if(!emailSent){
-      await db('users').where({id}).update({verification_token:null,verification_expires:null});
-    }
-
-    return res.status(201).json({
-      user:{id,email:p.email,name:p.name,emailVerified:false},
-      emailVerificationPending:emailSent,
-      message:emailSent
-        ?'Account created. Check your email to verify your address.'
-        :'Account created successfully. Email verification is temporarily unavailable; you can start learning now.'
+    ).then(async emailSent=>{
+      if(!emailSent)await db('users').where({id}).update({verification_token:null,verification_expires:null});
+    }).catch(async error=>{
+      console.error('[signup verification email failed]',error?.message||error);
+      await db('users').where({id}).update({verification_token:null,verification_expires:null}).catch(()=>{});
     });
+    return;
   }catch(e){next(e)}
 });
 
