@@ -224,3 +224,190 @@ Build a page with an “Add attendee” button and a paragraph showing the curre
 3. What does `textContent` set? A. An element's text content B. The browser URL C. A CSS selector D. The server port. **Answer: A.** It reads or sets an element's text.
 
 **Recap:** You can store and update values, write a function, and connect JavaScript to a browser event.
+
+
+---
+
+# React foundations: build reusable interactive interfaces
+
+**Level:** Beginner · **Estimated time:** 25 minutes
+
+**Prerequisites:** Basic HTML, CSS, JavaScript functions, arrays and arrow functions.
+
+## Learning outcomes
+By the end, you can explain what React is, create and nest function components, write JSX, pass information with props, and use state to update a component after a click.
+
+## 1. What React is for
+React is a JavaScript library for building user interfaces. Instead of writing one large page as a single block, you split the interface into small reusable pieces called **components**. A component might represent a navigation bar, course card, button or complete page.
+
+A component is commonly a JavaScript function that returns JSX:
+
+```jsx
+function WelcomeMessage() {
+  return <h1>Welcome to the coding club</h1>;
+}
+```
+
+The function name starts with a capital letter. React uses that capitalized name to distinguish your component from built-in HTML elements such as `h1` and `button`.
+
+## 2. JSX: markup inside JavaScript
+JSX is a syntax extension that lets you describe UI with markup-like syntax inside JavaScript. It resembles HTML, but it follows a few rules:
+
+- Return one parent element, or wrap siblings in a fragment (`<>...</>`).
+- Close elements, including elements such as `img`.
+- Use `className` instead of HTML's `class` attribute.
+- Use curly braces to insert a JavaScript expression.
+
+```jsx
+function ClubCard() {
+  const clubName = "Web Builders";
+  const meetingDay = "Thursday";
+
+  return (
+    <article className="club-card">
+      <h2>{clubName}</h2>
+      <p>We meet every {meetingDay}.</p>
+    </article>
+  );
+}
+```
+
+The curly braces tell JSX to evaluate JavaScript. `{clubName}` inserts the value of the variable; it is not displayed as the literal characters `clubName`.
+
+## 3. Compose components
+A component can render another component. This lets you build a larger interface from smaller pieces:
+
+```jsx
+function CourseCard() {
+  return (
+    <article>
+      <h2>HTML foundations</h2>
+      <p>Learn to structure a web page.</p>
+    </article>
+  );
+}
+
+export default function CoursesPage() {
+  return (
+    <main>
+      <h1>Available courses</h1>
+      <CourseCard />
+      <CourseCard />
+    </main>
+  );
+}
+```
+
+`CoursesPage` is the parent component. Each `CourseCard` is a child component. Reusing the same component avoids copying the same markup into multiple places.
+
+## 4. Props: give components different data
+Props are values a parent passes to a child component. They let one component display different information without rewriting its structure.
+
+```jsx
+function CourseCard({ title, level }) {
+  return (
+    <article className="course-card">
+      <h2>{title}</h2>
+      <p>Level: {level}</p>
+    </article>
+  );
+}
+
+export default function CoursesPage() {
+  return (
+    <main>
+      <CourseCard title="HTML" level="Beginner" />
+      <CourseCard title="CSS" level="Beginner" />
+      <CourseCard title="JavaScript" level="Intermediate" />
+    </main>
+  );
+}
+```
+
+The parent supplies `title` and `level`. The child receives them in its parameter object. Props are read-only inputs: a child should not change the props it receives.
+
+## 5. State: remember information that changes
+Props come from a parent. **State** is information a component remembers between renders. Use React's `useState` Hook when a value changes because of user interaction.
+
+```jsx
+import { useState } from "react";
+
+function AttendanceCounter() {
+  const [attendees, setAttendees] = useState(0);
+
+  function addAttendee() {
+    setAttendees(currentCount => currentCount + 1);
+  }
+
+  return (
+    <section>
+      <p>Attendees: {attendees}</p>
+      <button type="button" onClick={addAttendee}>
+        Add attendee
+      </button>
+    </section>
+  );
+}
+```
+
+Break down this line:
+
+`const [attendees, setAttendees] = useState(0);`
+
+- `useState(0)` creates state with an initial value of zero.
+- `attendees` is the current value.
+- `setAttendees` is the function used to request an update.
+- When the state changes, React renders the component again so the displayed value can match the new state.
+
+The updater function receives the previous value. This is a reliable pattern when the next value depends on the previous one. Do not change a state variable directly, such as `attendees = attendees + 1`; use its setter.
+
+## 6. Render a list of data
+A common React task is turning an array into repeated components. JavaScript's `map()` method is useful for this:
+
+```jsx
+const courses = [
+  { id: 1, title: "HTML" },
+  { id: 2, title: "CSS" },
+  { id: 3, title: "JavaScript" }
+];
+
+function CourseList() {
+  return (
+    <ul>
+      {courses.map(course => (
+        <li key={course.id}>{course.title}</li>
+      ))}
+    </ul>
+  );
+}
+```
+
+The `map()` method creates one list item for each course. The `key` gives each sibling item a stable identity so React can track items when the list changes. Use a stable ID from the data when possible, rather than generating a new random key on every render.
+
+## 7. Debugging checks
+- **Component does not appear:** check that it is imported and rendered, and that its name starts with a capital letter.
+- **JSX syntax error:** check that every tag is closed and sibling elements have one shared parent.
+- **Value is missing:** check the prop name at both the parent and child.
+- **Click does not update the screen:** check that the event handler is passed as a function and that it calls the state setter.
+- **List warning about keys:** give each rendered sibling a stable, unique key from the data.
+
+## Practice task
+Build a small course catalogue with three course cards. Each card should receive its title and level through props. Add a separate enrolment counter component with a button that increases the count when clicked.
+
+**Acceptance criteria:**
+- The page is composed from at least two function components.
+- Course titles and levels are passed through props.
+- The list is rendered from an array using `map()`.
+- Every list item has a stable key.
+- The counter begins at zero and increases once per click using `useState`.
+- No component directly mutates its props or state.
+
+## Knowledge check
+1. What is a React component commonly written as? A. A JavaScript function that returns UI B. A CSS selector C. A database table D. An HTML attribute. **Answer: A.** Function components return the UI React should render.
+2. What are props used for? A. Passing data from a parent to a child B. Changing CSS files C. Connecting to a database automatically D. Replacing JavaScript functions. **Answer: A.** Props are component inputs supplied by a parent.
+3. Which Hook is commonly used to remember a value that changes? A. `useState` B. `useImage` C. `useHTML` D. `useButton`. **Answer: A.** `useState` provides a state value and its setter.
+4. Why should mapped list items have keys? A. To help React identify items between renders B. To change their colour C. To make every item clickable D. To sort the array automatically. **Answer: A.** Keys give sibling elements stable identities.
+
+**Recap:** You can build a React interface from reusable components, describe UI with JSX, pass data with props, update information with state, and render arrays as keyed lists.
+
+**Further reading:** React documentation — [Quick Start](https://react.dev/learn) and [Describing the UI](https://react.dev/learn/describing-the-ui).
