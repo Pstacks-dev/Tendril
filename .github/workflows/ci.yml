@@ -9,6 +9,7 @@ jobs:
         with: {node-version: 20}
       - run: npm install --no-audit --no-fund
       - run: npm run check
+      - run: node --check scripts/import-wikipedia.js && npm run test:wikipedia
       - run: npm test
         env:
           NODE_ENV: test
