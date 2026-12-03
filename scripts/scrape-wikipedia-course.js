@@ -10,7 +10,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { extractSections, htmlToText } from './import-wikipedia.js';
+import { extractSections } from './import-wikipedia.js';
 
 const ACTION_API = 'https://en.wikipedia.org/w/api.php';
 const REST_API = 'https://en.wikipedia.org/w/rest.php/v1';
@@ -73,7 +73,7 @@ async function requestJson(url) {
 
 export function extractWikiLinks(html, currentTitle = '') {
   const links = new Set();
-  const pattern = /<a\\b[^>]*href=["']\\/wiki\\/([^"'#?]+)(?:#[^"']*)?["'][^>]*>/gi;
+  const pattern = /<a\b[^>]*href=["']\/wiki\/([^"'#?]+)(?:#[^"']*)?["'][^>]*>/gi;
   let match;
   while ((match = pattern.exec(String(html || ''))) !== null) {
     const title = decodeURIComponent(match[1]).replace(/_/g, ' ').trim();
@@ -111,7 +111,7 @@ async function fetchArticle(title) {
     pageUrl: `https://en.wikipedia.org/wiki/${encodeURIComponent(key)}`,
     apiUrl,
     sections,
-    researchText: sections.map(s => `## ${s.heading}\\n\\n${s.content}`).join('\\n\\n'),
+    researchText: sections.map(s => `## ${s.heading}\n\n${s.content}`).join('\n\n'),
     relatedPages: extractWikiLinks(data.html || '', data.title || title),
     license: {
       title: data.license?.title || 'See source page for applicable licence',
@@ -151,7 +151,7 @@ export async function scrapeCourse(options, dependencies = {}) {
         continue;
       }
       const filename = `${String(article.pageId || articles.length + 1).padStart(8, '0')}.json`;
-      await writeFile(join(options.output, filename), JSON.stringify(article, null, 2) + '\\n', 'utf8');
+      await writeFile(join(options.output, filename), JSON.stringify(article, null, 2) + '\n', 'utf8');
       articles.push({
         title: article.title, file: filename, depth: item.depth,
         sections: article.sections.length, sourceUrl: article.pageUrl,
@@ -181,7 +181,7 @@ export async function scrapeCourse(options, dependencies = {}) {
     usage: 'Research bundle only. Check accuracy and current licence, write original teaching explanations, and approve manually before publishing.',
     attributionPolicy: 'Keep each article JSON attribution, source URL, revision ID and licence with any reused excerpts.'
   };
-  await writeFile(join(options.output, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\\n', 'utf8');
+  await writeFile(join(options.output, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
   const outline = [
     `# Research outline: ${options.topic}`,
     '',
@@ -193,15 +193,15 @@ export async function scrapeCourse(options, dependencies = {}) {
       `Sections collected: ${article.sections}`,
       ''
     ])
-  ].join('\\n');
-  await writeFile(join(options.output, 'course-outline.md'), outline + '\\n', 'utf8');
+  ].join('\n');
+  await writeFile(join(options.output, 'course-outline.md'), outline + '\n', 'utf8');
   return { articles, failures, output: options.output };
 }
 
 async function main() {
   const options = parseScrapeArgs(process.argv.slice(2));
   const result = await scrapeCourse(options);
-  console.log(`\\nFinished: ${result.articles.length} source articles saved to ${result.output}; ${result.failures.length} skipped.`);
+  console.log(`\nFinished: ${result.articles.length} source articles saved to ${result.output}; ${result.failures.length} skipped.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
