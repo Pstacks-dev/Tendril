@@ -28,5 +28,5 @@ test('public landing renders without waiting for session lookup',async({page})=>
  });
  await page.goto('/');
  await expect(page.getByRole('heading',{name:/A learning space for people ready to/i})).toBeVisible({timeout:2500});
- await expect(page.locator('.wordmark img, .wordmark:before')).toHaveCount(0).catch(()=>{});
+ await expect(page.locator('.wordmark').first()).toBeVisible();
 });
