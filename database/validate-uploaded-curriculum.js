@@ -25,7 +25,7 @@ for(const [slug,rule] of Object.entries(expected)){
     if(!title)errors.push(`${slug}: lesson ${index+1} has no learner-facing title`);
     if(!notes||notes.length<100)errors.push(`${slug}: lesson ${index+1} has missing or incomplete notes`);
     if(/\\b(?:Wikipedia|Wikibooks|Wikiversity|MediaWiki|Template:)\\b/i.test(notes))errors.push(`${slug}: source-site branding remains in lesson ${index+1}`);
-    if(!/^https?:\\/\\//i.test(lesson.source_url||''))errors.push(`${slug}: lesson ${index+1} has an invalid source URL`);
+    if(!(lesson.source_url||'').startsWith('https://')&&!(lesson.source_url||'').startsWith('http://'))errors.push(`${slug}: lesson ${index+1} has an invalid source URL`);
     if(!lesson.source_url||!lesson.licence||!lesson.source_title)errors.push(`${slug}: lesson ${index+1} is missing separate attribution metadata`);
     const key=title.toLowerCase();
     if(titles.has(key))errors.push(`${slug}: duplicate learner title "${title}"`);
