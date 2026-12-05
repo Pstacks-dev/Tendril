@@ -15,8 +15,8 @@
 .lesson-code-panel .tok-tag{color:#8ec9dc}
 .lesson-code-panel .tok-property{color:#e8c88b}
 .lesson-code-panel .tok-punctuation{color:#c4c7bb}
-.lesson-prose h2,.lesson-prose h3,.lesson-prose h4{margin:1.8rem 0 .7rem;line-height:1.3}
-.lesson-prose p{line-height:1.8}
-.lesson-prose :not(pre)>code{padding:.15rem .38rem;border-radius:5px;background:#ecebe5;color:#6a4c16;font:.88em ui-monospace,SFMono-Regular,Menlo,monospace}
+.textbook-prose h2,.textbook-prose h3,.textbook-prose h4{margin:1.8rem 0 .7rem;line-height:1.3}
+.textbook-prose p{line-height:1.8}
+.textbook-prose :not(pre)>code{padding:.15rem .38rem;border-radius:5px;background:#ecebe5;color:#6a4c16;font:.88em ui-monospace,SFMono-Regular,Menlo,monospace}
 .lesson-callout{margin:1.25rem 0;padding:1rem 1.15rem;border-left:3px solid var(--lime);border-radius:0 12px 12px 0;background:rgba(230,245,59,.1)}
 .lesson-callout p{margin:.35rem 0 0}
