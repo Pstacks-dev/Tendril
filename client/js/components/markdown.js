@@ -129,9 +129,14 @@ export function renderMarkdown(source) {
     if (/^(?: {2,}|\t)/.test(line) && isCodeLine(line)) {
       flush(); closeList();
       const block = [line.replace(/^(?: {2,}|\t)/, '')];
-      while (index + 1 < lines.length && (/^(?: {2,}|\t)/.test(lines[index + 1]) || !lines[index + 1].trim())) {
-        index++;
-        if (lines[index].trim()) block.push(lines[index].replace(/^(?: {2,}|\t)/, ''));
+      while (index + 1 < lines.length) {
+        const nextLine = lines[index + 1];
+        const nextIsIndented = /^(?: {2,}|\t)/.test(nextLine);
+        const nextIsCode = !!nextLine.trim() && isCodeLine(nextLine) && !/^#{1,4}\s/.test(nextLine);
+        if (!nextLine.trim() || nextIsIndented || nextIsCode) {
+          index++;
+          if (lines[index].trim()) block.push(lines[index].replace(/^(?: {2,}|\t)/, ''));
+        } else break;
       }
       out += codePanel(block.join('\n'), '');
       continue;
