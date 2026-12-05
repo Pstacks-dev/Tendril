@@ -9,7 +9,7 @@ jobs:
         with: {node-version: 20}
       - run: npm install --no-audit --no-fund
       - run: npm run check
-      - run: npm run test:uploaded-curriculum && node --check database/migrations/005_uploaded_curriculum_sources.js && node --check database/migrations/006_uploaded_react_tailwind.js && node --check database/migrations/007_uploaded_html_css_js_tests.js && node --check client/js/api.js
+      - run: npm run test:uploaded-curriculum && node --check database/migrations/005_uploaded_curriculum_sources.js && node --check database/migrations/006_uploaded_react_tailwind.js && node --check database/migrations/007_uploaded_html_css_js_tests.js && node --check database/migrations/008_refine_subject_curricula.js && node --check client/js/api.js
       - run: npm test
         env:
           NODE_ENV: test
