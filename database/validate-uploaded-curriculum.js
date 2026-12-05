@@ -30,7 +30,7 @@ for(const [slug,rule] of Object.entries(expected)){
     const key=title.toLowerCase();
     if(titles.has(key))errors.push(`${slug}: duplicate learner title "${title}"`);
     titles.add(key);
-    if(/^Wikipedia:|^MediaWiki:|^Wikibooks:/i.test(title))errors.push(`${slug}: source-site branding appears in lesson title`);
+    if(/^\\s*(?:Wikipedia|MediaWiki|Wikibooks|Wikiversity)\\s*:/i.test(title))errors.push(`${slug}: source-site branding appears in lesson title`);
   }
   for(const [mi,module] of source.modules.entries()){
     if(!module.lessons?.length)errors.push(`${slug}: module ${mi+1} is empty`);
