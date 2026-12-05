@@ -4,11 +4,11 @@ import {fileURLToPath} from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../source-curriculum');
 const sources=[
-  {track:'html',file:'html.json',modules:3,lessons:16},
+  {track:'html',file:'html.json',modules:3,lessons:14},
   {track:'css',file:'css.json',modules:3,lessons:14},
-  {track:'javascript',file:'javascript.json',modules:3,lessons:15},
-  {track:'react',file:'react.json',modules:5,lessons:51},
-  {track:'tailwind',file:'tailwind-css.json',modules:5,lessons:50}
+  {track:'javascript',file:'javascript.json',modules:3,lessons:13},
+  {track:'react',file:'react.json',modules:5,lessons:41},
+  {track:'tailwind',file:'tailwind-css.json',modules:5,lessons:47}
 ];
 
 function normalizeNotes(input){
