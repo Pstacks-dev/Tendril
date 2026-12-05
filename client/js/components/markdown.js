@@ -20,7 +20,7 @@ function detectLanguage(code, requested) {
     if (/^(sh|shell|powershell|ps1)$/.test(value)) return 'bash';
     return value.replace(/[^a-z0-9-]/g, '') || 'text';
   }
-  if (/<!doctype|<\/?(?:html|head|body|div|p|a|img|button|form|input|script|style|section|main|h[1-6])\b/i.test(code)) return 'html';
+  if (/<!doctype|<\\/?(?:html|head|body|div|p|a|img|button|form|input|script|style|section|main|h[1-6])\\b/i.test(code)) return /from ['\"]react['\"]|useState|className=/.test(code) ? 'jsx' : 'html';
   if (/(?:^|\n)\s*(?:@tailwind|@import|[.#][\w-]+\s*\{|(?:display|color|margin|padding|font-family|background)\s*:)/i.test(code)) return 'css';
   if (/\b(const|let|var|function|return|console\.log|document\.|=>)\b/.test(code)) return 'javascript';
   if (/^\s*\{[\s\S]*:\s*/.test(code)) return 'json';
