@@ -842,7 +842,6 @@
       "title": "Hooks, Effects & Asynchronous Data",
       "topics": [
         "AJAX and asynchronous requests",
-        "The Fetch API",
         "REST APIs",
         "HTTP fundamentals",
         "JavaScript promises",
@@ -864,17 +863,6 @@
           "source_url": "https://en.wikipedia.org/wiki/Ajax_(programming)",
           "licence": "CC BY-SA (check source page)",
           "source_title": "Ajax (programming)"
-        },
-        {
-          "course_title": "React",
-          "module_title": "Hooks, Effects & Asynchronous Data",
-          "topic": "Fetch API",
-          "title": "The Fetch API",
-          "lesson_notes": "Fetch may refer to: \n\n\n== Books ==\nFetch, a 2012 book by Alan MacDonald and David Roberts\nThe Fetch, a 2006 book by Chris Humphreys\nThe Fetch, a 2009 book by Laura Whitcomb\nThe Fetch, a 1991 book by Robert Holdstock\nFazbear Frights #2: Fetch, a 2020 book by Scott Cawthon\n\n\n== Music ==\nFetch, a 2012 album by Moritz von Oswald Trio\nFetch (album), a 2013 album by Melt-Banana\nThe Fetch (album), a 2015 album by Linda Hoyle\nThe Fetch, a 1981 album by Paul Lovens\n\"The Fetch\", song by Linda Hoyle from The Fetch\n\n\n== Other ==\nFetch TV, an Australian IPTV provider\nFetch (folklore), a doppelgänger or double in Irish folklore\nFetch (FTP client), a software FTP client\nFetch (game), a game played between a human and a pet in which the human throws an object for the pet to retrieve\nFetch! with Ruff Ruffman, a live-action/animated television series\nFetch-execute cycle, a typical sequence of computer machine actions\nFetch API, see XMLHttpRequest#Fetch alternative, a JavaScript API for retrieving internet resources\nFetch (Infamous), a character from the inFAMOUS video game series\nWind fetch, the length of water over which a given wind has blown\n\n\n== See also ==\nFECH (disambiguation)",
-          "content": "Fetch may refer to: \n\n\n== Books ==\nFetch, a 2012 book by Alan MacDonald and David Roberts\nThe Fetch, a 2006 book by Chris Humphreys\nThe Fetch, a 2009 book by Laura Whitcomb\nThe Fetch, a 1991 book by Robert Holdstock\nFazbear Frights #2: Fetch, a 2020 book by Scott Cawthon\n\n\n== Music ==\nFetch, a 2012 album by Moritz von Oswald Trio\nFetch (album), a 2013 album by Melt-Banana\nThe Fetch (album), a 2015 album by Linda Hoyle\nThe Fetch, a 1981 album by Paul Lovens\n\"The Fetch\", song by Linda Hoyle from The Fetch\n\n\n== Other ==\nFetch TV, an Australian IPTV provider\nFetch (folklore), a doppelgänger or double in Irish folklore\nFetch (FTP client), a software FTP client\nFetch (game), a game played between a human and a pet in which the human throws an object for the pet to retrieve\nFetch! with Ruff Ruffman, a live-action/animated television series\nFetch-execute cycle, a typical sequence of computer machine actions\nFetch API, see XMLHttpRequest#Fetch alternative, a JavaScript API for retrieving internet resources\nFetch (Infamous), a character from the inFAMOUS video game series\nWind fetch, the length of water over which a given wind has blown\n\n\n== See also ==\nFECH (disambiguation)",
-          "source_url": "https://en.wikipedia.org/wiki/Fetch",
-          "licence": "CC BY-SA (check source page)",
-          "source_title": "Fetch"
         },
         {
           "course_title": "React",
