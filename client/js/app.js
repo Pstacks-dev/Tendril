@@ -108,6 +108,19 @@ async function lessonPage(slug,id){
  app.innerHTML='<div class="app-shell">'+await topbar(currentUser)+content+'</div>';
  await wireShell();
  $('#next-lesson')?.addEventListener('click',()=>{location.href='/courses/'+slug+'?lesson='+next.id});
+ $('#mark-complete')?.addEventListener('click',async()=>{
+  const button=$('#mark-complete');
+  button.disabled=true;
+  try{
+   await api('/lessons/'+id+'/complete',{method:'POST',body:'{}'});
+   button.textContent='Lesson completed ✓';
+   button.setAttribute('aria-label','Lesson completed');
+   toast('Lesson completed','Your progress has been saved.');
+  }catch(error){
+   button.disabled=false;
+   toast('Could not save progress',error.message);
+  }
+ });
  $('#quiz-form')?.addEventListener('submit',async e=>{
   e.preventDefault();const answers={};
   questions.forEach(q=>{answers[q.id]=Number(new FormData(e.currentTarget).get('q-'+q.id))});
