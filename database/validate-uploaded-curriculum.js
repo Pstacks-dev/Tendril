@@ -8,7 +8,7 @@ const expected={
   css:{subject:'CSS',modules:3,lessons:14},
   javascript:{subject:'JavaScript',modules:3,lessons:13},
   react:{subject:'React',modules:5,lessons:41},
-  'tailwind-css':{subject:'Tailwind CSS',modules:5,lessons:47}
+  'tailwind-css':{subject:'Tailwind CSS',modules:5,lessons:42}
 };
 const errors=[],report=[];
 for(const [slug,rule] of Object.entries(expected)){
