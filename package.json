@@ -14,7 +14,7 @@
     "test:e2e": "playwright test",
     "db:migrate": "node database/migrate.js",
     "db:seed": "node database/seed-achievements.js",
-    "check": "node --check server/src/index.js && node --check server/src/routes/learning.js && node --check client/js/app.js && npm run test:playground && node scripts/test-advanced-playground.mjs && node database/validate-curriculum.js",
+    "check": "node --check server/src/index.js && node --check server/src/routes/learning.js && node --check client/js/app.js && npm run test:playground && node scripts/test-advanced-playground.mjs && node database/validate-curriculum.js && node database/validate-uploaded-curriculum.js",
     "test:playground": "node scripts/test-playground.mjs",
     "test:curriculum": "node database/validate-curriculum.js",
     "audit:curriculum-quality": "node database/audit-expanded-curriculum.js",
