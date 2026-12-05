@@ -16,7 +16,7 @@ assert.match(app,/async function dashboard\([\s\S]*?nextLesson[\s\S]*?\?lesson=/
 assert.match(app,/function coursePage\([\s\S]*?const progress=total\?/,'course progress safely handles empty modules');
 assert.match(app,/course-module-card[\s\S]*?module-progress-meta/,'course modules expose individual progress');
 assert.doesNotMatch(html,/technical-redesign\.css/,'public entry pages do not load authenticated app styles');
-assert.match(css,/\.app-shell\s*\{/,'application tokens are scoped to authenticated app shell');
+assert.match(css,/\.app-shell(?:,|\s*\{)/,'application tokens are scoped to authenticated app shell');
 assert.match(css,/\.cs-shell/,'CodeSpace has a dedicated visual treatment');
 assert.match(nav,/\.textbook-sidebar/,'mobile drawer supports the lesson outline');
 assert.match(markdown,/function highlight\(/,'lesson code examples retain syntax highlighting');
