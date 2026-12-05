@@ -267,3 +267,14 @@
 .app-shell .lesson-callout{margin:18px 0;padding:14px 16px;border:1px solid var(--border);border-left:3px solid var(--action);border-radius:8px;background:var(--surface-subtle)}
 .app-shell .lesson-callout>strong{display:block;margin-bottom:5px;font-size:12px;color:var(--action)}
 .app-shell .lesson-callout p{margin:0;font-size:14px}
+
+/* Explicit brand mark: do not depend on a CSS pseudo-element to load the logo. */
+.wordmark{display:inline-flex;align-items:center;gap:.48rem}
+.wordmark:before{display:none!important;content:none!important}
+.wordmark .wordmark-mark{display:block!important;width:1.5em!important;height:1.5em!important;max-width:none!important;flex:0 0 1.5em;object-fit:contain}
+.wordmark .wordmark-name{display:inline-flex;align-items:baseline}
+.wordmark .wordmark-name>span{color:var(--lime,#a3b51b)}
+.app-shell .wordmark .wordmark-name>span{color:var(--action)}
+.sidebar-footer-mark{overflow:hidden;padding:2px}
+.sidebar-footer-mark img{width:100%;height:100%;object-fit:contain}
+@media(max-width:760px){.app-shell .app-topbar>.wordmark{gap:5px;font-size:1.12rem}.app-shell .app-topbar>.wordmark .wordmark-mark{width:25px!important;height:25px!important;flex-basis:25px}}
