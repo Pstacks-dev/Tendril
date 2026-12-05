@@ -8,6 +8,10 @@
       "destination": "https://trendril-api.onrender.com/api/v1/:path*"
     },
     {
+      "source": "/courses/:slug/credits",
+      "destination": "/index.html"
+    },
+    {
       "source": "/login",
       "destination": "/index.html"
     },
