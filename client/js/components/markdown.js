@@ -126,7 +126,9 @@ export function renderMarkdown(source) {
       continue;
     }
 
-    if (/^(?: {2,}|\t)/.test(line) && isCodeLine(line)) {
+    const indentedCode=/^(?: {2,}|\t)/.test(line) && isCodeLine(line);
+    const standaloneCode=isCodeLine(line) && /^(?:<|(?:const|let|var|function|return|if|for|while|class|import|export|console\.|document\.|npm |npx |node |git |[.#]?[\w-]+\s*\{|[\w-]+\s*:\s*[^;]+;?$)/i.test(line.trim());
+    if (indentedCode || standaloneCode) {
       flush(); closeList();
       const block = [line.replace(/^(?: {2,}|\t)/, '')];
       while (index + 1 < lines.length) {
