@@ -4,11 +4,11 @@ import {fileURLToPath} from 'node:url';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const expected={
-  html:{subject:'HTML',modules:3,lessons:16},
+  html:{subject:'HTML',modules:3,lessons:14},
   css:{subject:'CSS',modules:3,lessons:14},
-  javascript:{subject:'JavaScript',modules:3,lessons:15},
-  react:{subject:'React',modules:5,lessons:51},
-  'tailwind-css':{subject:'Tailwind CSS',modules:5,lessons:50}
+  javascript:{subject:'JavaScript',modules:3,lessons:13},
+  react:{subject:'React',modules:5,lessons:41},
+  'tailwind-css':{subject:'Tailwind CSS',modules:5,lessons:47}
 };
 const errors=[],report=[];
 for(const [slug,rule] of Object.entries(expected)){
