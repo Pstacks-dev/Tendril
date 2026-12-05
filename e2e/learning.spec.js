@@ -20,3 +20,13 @@ test('learner can sign up, enroll, finish a lesson, earn a badge and update prof
  await page.goto('/profile');await expect(page.getByText('First lesson').first()).toBeVisible();await expect(page.getByText('Lessons finished').first()).toBeVisible();await page.getByLabel('Display name').fill('E2E Builder');const profileUpdate=page.waitForResponse(r=>r.url().endsWith('/api/v1/account/profile')&&r.request().method()==='PATCH');await page.getByRole('button',{name:'Save profile'}).click();expect((await profileUpdate).status()).toBe(200);await expect(page.locator('#display-name')).toHaveValue('E2E Builder');
  await page.locator('#avatar-file').setInputFiles('e2e/fixtures/avatar.png');await page.getByRole('button',{name:'Upload picture'}).click();await expect(page.locator('#avatar-preview img')).toBeVisible();
 });
+
+test('public landing renders without waiting for session lookup',async({page})=>{
+ await page.route('**/api/v1/auth/me',async route=>{
+  await new Promise(resolve=>setTimeout(resolve,5000));
+  await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({user:null})});
+ });
+ await page.goto('/');
+ await expect(page.getByRole('heading',{name:/A learning space for people ready to/i})).toBeVisible({timeout:2500});
+ await expect(page.locator('.wordmark').first()).toBeVisible();
+});

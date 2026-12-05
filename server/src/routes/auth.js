@@ -10,7 +10,7 @@ import {sendAccountMail} from '../services/mail.js';
 const router=Router();
 const authLimiter=rateLimit({
   windowMs:15*60*1000,
-  limit:10,
+  limit:process.env.NODE_ENV==='test'?1000:10,
   standardHeaders:true,
   legacyHeaders:false,
   message:{error:{code:'AUTH_RATE_LIMIT',message:'Too many account attempts. Wait a little and try again.'}}
