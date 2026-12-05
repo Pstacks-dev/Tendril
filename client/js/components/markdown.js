@@ -78,7 +78,7 @@ export function renderMarkdown(source) {
   };
   const isCodeLine = line => {
     const value = line.trim();
-    return /^(?:<!doctype|<\/?[a-z][^>]*>|(?:const|let|var|function|return|if|for|while|class|import|export)\b|[.#]?[\w-]+\s*\{|@[\w-]+|console\.|document\.|\{\s*$|\}\s*;?$)/i.test(value) ||
+    return /^(?:<!doctype|<\/?[a-z][^>]*>|(?:const|let|var|function|return|if|for|while|class|import|export|npm|npx|node|git|mkdir|cd)\b|[.#]?[\w-]+\s*\{|@[\w-]+|console\.|document\.|\{\s*$|\}\s*;?$)/i.test(value) ||
       /^[\w-]+\s*:\s*[^;]+;?$/.test(value);
   };
 
@@ -127,7 +127,7 @@ export function renderMarkdown(source) {
     }
 
     const indentedCode=/^(?: {2,}|\t)/.test(line) && isCodeLine(line);
-    const standaloneCode=isCodeLine(line) && /^(?:<|(?:const|let|var|function|return|if|for|while|class|import|export|console\.|document\.|npm |npx |node |git |[.#]?[\w-]+\s*\{|[\w-]+\s*:\s*[^;]+;?$)/i.test(line.trim());
+    const standaloneCode=isCodeLine(line) && (/^</.test(line.trim()) || /^(?:const|let|var|function|return|if|for|while|class|import|export|console\.|document\.|npm |npx |node |git )/i.test(line.trim()) || /^(?:[.#]?[\w-]+\s*\{|[\w-]+\s*:\s*[^;]+;?$)/i.test(line.trim()));
     if (indentedCode || standaloneCode) {
       flush(); closeList();
       const block = [line.replace(/^(?: {2,}|\t)/, '')];
