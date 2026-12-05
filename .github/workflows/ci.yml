@@ -9,6 +9,8 @@ jobs:
         with: {node-version: 20}
       - run: npm install --no-audit --no-fund
       - run: npm run check
+      - run: node --check scripts/import-wikipedia.js && npm run test:wikipedia
+      - run: node --check scripts/scrape-wikipedia-course.js && npm run test:wikipedia-scraper
       - run: npm test
         env:
           NODE_ENV: test
