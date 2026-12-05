@@ -8,7 +8,7 @@ const sources=[
   {track:'css',file:'css.json',modules:3,lessons:14},
   {track:'javascript',file:'javascript.json',modules:3,lessons:13},
   {track:'react',file:'react.json',modules:5,lessons:41},
-  {track:'tailwind',file:'tailwind-css.json',modules:5,lessons:47}
+  {track:'tailwind',file:'tailwind-css.json',modules:5,lessons:42}
 ];
 
 function normalizeNotes(input){
