@@ -14,7 +14,7 @@
     "test:e2e": "playwright test",
     "db:migrate": "node database/migrate.js",
     "db:seed": "node database/seed-achievements.js",
-    "check": "node --check server/src/index.js && node --check server/src/routes/learning.js && node --check client/js/app.js && node --check client/js/components/markdown.js && node --check client/js/api.js && node --check client/js/components/ui.js && node --check client/js/components/nav.js && node --check client/js/codespace.js && node --check database/migrations/007_curate_uploaded_curriculum.js && node --check database/validate-uploaded-curriculum.js && npm run test:playground && node scripts/test-advanced-playground.mjs && node database/validate-curriculum.js && node database/validate-uploaded-curriculum.js",
+    "check": "node --check server/src/index.js && node --check server/src/routes/learning.js && node --check client/js/app.js && node --check client/js/boot.js && node --check client/js/components/markdown.js && node --check client/js/api.js && node --check client/js/components/ui.js && node --check client/js/components/nav.js && node --check client/js/codespace.js && node --check database/migrations/007_curate_uploaded_curriculum.js && node --check database/validate-uploaded-curriculum.js && npm run test:playground && node scripts/test-advanced-playground.mjs && node database/validate-curriculum.js && node database/validate-uploaded-curriculum.js",
     "test:playground": "node scripts/test-playground.mjs",
     "test:curriculum": "node database/validate-curriculum.js",
     "audit:curriculum-quality": "node database/audit-expanded-curriculum.js",
