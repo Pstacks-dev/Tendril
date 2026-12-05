@@ -4,9 +4,9 @@ import {fileURLToPath} from 'node:url';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const expected={
-  html:{lessons:31,modules:3,tests:0},
-  css:{lessons:30,modules:3,tests:0},
-  javascript:{lessons:32,modules:3,tests:0},
+  html:{lessons:31,modules:3,tests:3},
+  css:{lessons:30,modules:3,tests:3},
+  javascript:{lessons:32,modules:3,tests:3},
   react:{lessons:53,modules:5,tests:5},
   'tailwind-css':{lessons:55,modules:5,tests:5}
 };
