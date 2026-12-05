@@ -4,33 +4,42 @@ import {fileURLToPath} from 'node:url';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const expected={
-  html:{lessons:31,modules:3,tests:3},
-  css:{lessons:30,modules:3,tests:3},
-  javascript:{lessons:32,modules:3,tests:3},
-  react:{lessons:53,modules:5,tests:5},
-  'tailwind-css':{lessons:55,modules:5,tests:5}
+  html:{subject:'HTML',modules:3,lessons:16},
+  css:{subject:'CSS',modules:3,lessons:14},
+  javascript:{subject:'JavaScript',modules:3,lessons:15},
+  react:{subject:'React',modules:5,lessons:51},
+  'tailwind-css':{subject:'Tailwind CSS',modules:5,lessons:50}
 };
-const report=[];
-const errors=[];
-for(const [slug,counts] of Object.entries(expected)){
-  const source=JSON.parse(fs.readFileSync(path.join(root,'source-curriculum',slug+'.json'),'utf8'));
-  const modules=source.modules||[];
-  const lessons=modules.flatMap(module=>module.lessons||[]);
-  const tests=modules.filter(module=>Array.isArray(module.test?.questions)&&module.test.questions.length);
-  if(source.subject?.toLowerCase().replace(/\s+/g,'-')!==slug)errors.push(`${slug}: subject metadata mismatch`);
-  if(modules.length!==counts.modules)errors.push(`${slug}: expected ${counts.modules} modules, found ${modules.length}`);
-  if(lessons.length!==counts.lessons)errors.push(`${slug}: expected ${counts.lessons} lessons, found ${lessons.length}`);
-  if(tests.length!==counts.tests)errors.push(`${slug}: expected ${counts.tests} module tests, found ${tests.length}`);
+const errors=[],report=[];
+for(const [slug,rule] of Object.entries(expected)){
+  const file=path.join(root,'source-curriculum',slug+'.json');
+  const source=JSON.parse(fs.readFileSync(file,'utf8'));
+  const lessons=(source.modules||[]).flatMap(module=>module.lessons||[]);
+  if(source.subject!==rule.subject)errors.push(`${slug}: subject metadata mismatch`);
+  if(source.modules?.length!==rule.modules)errors.push(`${slug}: expected ${rule.modules} modules, found ${source.modules?.length}`);
+  if(lessons.length!==rule.lessons)errors.push(`${slug}: expected ${rule.lessons} curated lessons, found ${lessons.length}`);
+  const titles=new Set();
   for(const [index,lesson] of lessons.entries()){
-    if(!(lesson.lesson_notes||lesson.content||'').trim())errors.push(`${slug}: lesson ${index+1} has no notes`);
-    if(['html','css','javascript'].includes(slug)&&!lesson.source_url)errors.push(`${slug}: lesson ${index+1} has no source URL`);
+    const title=String(lesson.title||'').trim();
+    const notes=String(lesson.lesson_notes||lesson.content||'').trim();
+    if(!title)errors.push(`${slug}: lesson ${index+1} has no learner-facing title`);
+    if(!notes||notes.length<100)errors.push(`${slug}: lesson ${index+1} has missing or incomplete notes`);
+    if(!lesson.source_url||!lesson.licence||!lesson.source_title)errors.push(`${slug}: lesson ${index+1} is missing separate attribution metadata`);
+    const key=title.toLowerCase();
+    if(titles.has(key))errors.push(`${slug}: duplicate learner title "${title}"`);
+    titles.add(key);
+    if(/^Wikipedia:|^MediaWiki:|^Wikibooks:/i.test(title))errors.push(`${slug}: source-site branding appears in lesson title`);
   }
-  for(const [mi,module] of modules.entries()){
-    for(const [qi,q] of (module.test?.questions||[]).entries()){
-      if(!q.question?.trim()||!Array.isArray(q.options)||q.options.length<2||!q.options.includes(q.answer))errors.push(`${slug}: invalid module test question ${mi+1}.${qi+1}`);
+  for(const [mi,module] of source.modules.entries()){
+    if(!module.lessons?.length)errors.push(`${slug}: module ${mi+1} is empty`);
+    const questions=module.test?.questions||[];
+    if(!questions.length)errors.push(`${slug}: module ${mi+1} has no supplied test questions`);
+    for(const [qi,q] of questions.entries()){
+      if(!q.question?.trim()||!Array.isArray(q.options)||q.options.length<2||!q.options.includes(q.answer))
+        errors.push(`${slug}: invalid module test question ${mi+1}.${qi+1}`);
     }
   }
-  report.push({subject:source.subject,modules:modules.length,lessons:lessons.length,moduleTests:tests.length,testQuestions:tests.reduce((n,m)=>n+m.test.questions.length,0)});
+  report.push({course:rule.subject,modules:source.modules?.length||0,lessons:lessons.length,moduleTestQuestions:source.modules.reduce((n,m)=>n+(m.test?.questions?.length||0),0)});
 }
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
 console.log(JSON.stringify({valid:true,totalLessons:report.reduce((n,x)=>n+x.lessons,0),courses:report},null,2));
