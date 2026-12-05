@@ -1,0 +1,133 @@
+/* Tendril dashboard visual system inspired by the supplied SaaS references.
+   Scoped to authenticated workspace only; public and auth pages are intentionally untouched. */
+.technical-app{
+ --ref-bg:#f3f4f1;--ref-panel:#fff;--ref-ink:#17191b;--ref-muted:#777d7a;
+ --ref-line:#e8eae6;--ref-accent:#e85a2a;--ref-green:#23845e;--ref-radius:22px;
+ background:var(--ref-bg);color:var(--ref-ink);min-height:100vh;
+}
+.technical-app .app-topbar{
+ position:sticky;top:0;z-index:30;height:68px;padding:0 26px;background:rgba(255,255,255,.92);
+ border:0;border-bottom:1px solid var(--ref-line);backdrop-filter:blur(16px);
+ display:flex;align-items:center;gap:22px;box-shadow:none;
+}
+.technical-app .app-topbar .wordmark{font-size:20px;letter-spacing:-.055em;color:var(--ref-ink);min-width:150px}
+.technical-app .app-topbar .wordmark-name span{color:var(--ref-accent)}
+.technical-app .workspace-search{height:38px;max-width:360px;flex:1;border:1px solid var(--ref-line);background:#f7f8f6;border-radius:12px;padding:0 12px}
+.technical-app .workspace-search input{font-size:12px}
+.technical-app .workspace-search kbd{background:#fff;border:1px solid var(--ref-line);border-radius:5px;color:#777}
+.technical-app .nav-actions{gap:9px;margin-left:auto}
+.technical-app .nav-actions .assistant-link{font-size:12px;color:#555e5a;background:#f5f6f3;border:1px solid var(--ref-line);border-radius:11px;padding:9px 12px}
+.technical-app .icon-action{width:36px;height:36px;border:1px solid var(--ref-line);border-radius:50%;background:#fff;color:#444}
+.technical-app .user-chip{display:flex;align-items:center;gap:9px;padding:5px 10px 5px 5px;border:1px solid var(--ref-line);border-radius:999px;background:#fff;font-size:12px;color:var(--ref-ink)}
+.technical-app .user-avatar{width:29px;height:29px;border-radius:50%;background:#1c2020;color:#fff;font-size:10px}
+.technical-app .app-layout{grid-template-columns:76px minmax(0,1fr);min-height:calc(100vh - 68px);background:var(--ref-bg)}
+.technical-app .app-sidebar{position:sticky;top:68px;height:calc(100vh - 68px);padding:18px 10px 14px;background:var(--ref-bg);border:0;border-right:1px solid var(--ref-line);align-items:center;gap:0}
+.technical-app .sidebar-section-label{font-size:0;height:13px;padding:0;margin:0}
+.technical-app .sidebar-group,.technical-app .sidebar-account{width:100%;display:grid;justify-items:center;gap:8px}
+.technical-app .sidebar-link{width:46px;height:46px;padding:0;margin:0;justify-content:center;border-radius:15px;color:#737a76;font-size:0;position:relative}
+.technical-app .sidebar-link span{position:absolute;left:58px;top:50%;transform:translateY(-50%);z-index:50;padding:7px 10px;border-radius:8px;background:#202321;color:white;font-size:11px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.technical-app .sidebar-link:hover span,.technical-app .sidebar-link:focus-visible span{opacity:1}
+.technical-app .sidebar-icon{width:19px;height:19px}
+.technical-app .sidebar-link.active{background:#202321;color:#fff;box-shadow:0 5px 14px #20232118}
+.technical-app .sidebar-account{margin-top:auto;padding-top:18px;border-top:1px solid var(--ref-line)}
+.technical-app .sidebar-footer{width:48px;height:48px;margin:16px 0 0;padding:0;justify-content:center;border:0}
+.technical-app .sidebar-footer>span:last-child{display:none}
+.technical-app .sidebar-footer-mark{width:42px;height:42px;border-radius:14px;background:#fff;border:1px solid var(--ref-line)}
+.technical-app .app-content{min-width:0;padding:28px clamp(18px,3vw,42px) 52px;background:var(--ref-bg)}
+.technical-app .dashboard-page-intro,.technical-app .page-heading{margin-bottom:22px;align-items:center}
+.technical-app .dashboard-page-intro h1,.technical-app .page-heading h1{font-size:clamp(27px,3vw,36px);font-weight:700;letter-spacing:-.06em;color:#161918}
+.technical-app .dashboard-page-intro p,.technical-app .page-heading p{font-size:13px;color:var(--ref-muted)}
+.technical-app .eyebrow,.technical-app .dashboard-overline{font-family:Inter,system-ui,sans-serif;font-size:10px;font-weight:650;letter-spacing:.075em;color:#858b86}
+.technical-app .dashboard-browse-link,.technical-app .dashboard-section-link,.technical-app .text-link{color:var(--ref-accent)}
+.technical-app .dashboard-overview-grid{grid-template-columns:minmax(0,1.45fr) minmax(260px,.9fr);gap:14px;margin-bottom:16px}
+.technical-app .dashboard-continue-card,.technical-app .dashboard-learning-summary,.technical-app .dashboard-learning-section,.technical-app .dashboard-recommend-section{
+ border:1px solid var(--ref-line);border-radius:var(--ref-radius);background:var(--ref-panel);box-shadow:0 5px 20px rgba(30,35,30,.025)
+}
+.technical-app .dashboard-continue-card{min-height:235px;padding:26px;background:#fff;color:var(--ref-ink);border-color:var(--ref-line);align-items:flex-start;justify-content:center}
+.technical-app .dashboard-continue-image{display:none}
+.technical-app .dashboard-continue-content{max-width:100%}
+.technical-app .dashboard-continue-card .dashboard-overline{color:#858b86}
+.technical-app .dashboard-continue-card h2{max-width:22ch;margin:12px 0 8px;color:#171a18;font-size:clamp(23px,2.4vw,31px);letter-spacing:-.05em}
+.technical-app .dashboard-continue-card p{color:#737a76;font-size:12px}
+.technical-app .dashboard-continue-progress{height:7px;max-width:380px;background:#ecefeb;margin:18px 0}
+.technical-app .dashboard-continue-progress i{background:var(--ref-accent)}
+.technical-app .dashboard-continue-card a{color:#fff;background:#1c201e;border-radius:999px;padding:10px 17px;font-size:12px}
+.technical-app .dashboard-learning-summary{padding:22px}
+.technical-app .dashboard-learning-summary h2{font-size:20px;letter-spacing:-.045em;margin:12px 0 22px}
+.technical-app .dashboard-summary-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.technical-app .dashboard-summary-stats>div{background:#f4f5f2;border-radius:14px;padding:13px 10px;min-width:0}
+.technical-app .dashboard-summary-stats strong{font:700 22px Inter,system-ui,sans-serif;letter-spacing:-.05em;color:#171a18}
+.technical-app .dashboard-summary-stats span{font-size:10px;color:#777d7a}
+.technical-app .dashboard-learning-summary>a{color:var(--ref-accent);font-size:11px;margin-top:18px}
+.technical-app .dashboard-learning-section,.technical-app .dashboard-recommend-section{padding:20px;margin:0 0 16px}
+.technical-app .section-heading-row{margin-bottom:13px}
+.technical-app .section-heading-row h2{font-size:17px;letter-spacing:-.04em;color:#191c1a}
+.technical-app .dashboard-course-list{border-top:1px solid var(--ref-line)}
+.technical-app .dashboard-course-row{grid-template-columns:38px minmax(140px,1fr) minmax(90px,190px) 42px 16px;gap:13px;padding:14px 9px;border-color:var(--ref-line)}
+.technical-app .dashboard-course-row:hover{background:#f8f9f7}
+.technical-app .dashboard-course-mark{border:0;background:#f1e8e3;color:var(--ref-accent);border-radius:12px}
+.technical-app .dashboard-course-name strong{font-size:12px}
+.technical-app .dashboard-course-name small{font-size:10px}
+.technical-app .dashboard-course-progress i{background:#edf0eb}
+.technical-app .dashboard-course-progress b{background:var(--ref-accent)}
+.technical-app .dashboard-course-percent{font-size:10px}
+.technical-app .dashboard-recommend-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.technical-app .dashboard-recommend-card{border:1px solid var(--ref-line);border-radius:16px;background:#fff}
+.technical-app .dashboard-recommend-image{height:105px;filter:saturate(.65)}
+.technical-app .dashboard-recommend-card>div{padding:13px}
+.technical-app .card,.technical-app .stat-card,.technical-app .course-card,.technical-app .achievement-card,
+.technical-app .course-progress-panel,.technical-app .course-next-panel,.technical-app .course-module-card,.technical-app .course-final-exam,
+.technical-app .assessment-card,.technical-app .practice-card,.technical-app .profile-panel,.technical-app .settings-panel{
+ background:#fff;border:1px solid var(--ref-line);border-radius:20px;box-shadow:0 5px 20px rgba(30,35,30,.025)
+}
+.technical-app .course-progress-panel,.technical-app .course-next-panel,.technical-app .course-module-card,.technical-app .course-final-exam{padding:22px;margin-bottom:14px}
+.technical-app .course-next-panel{background:#fff}
+.technical-app .course-module-heading{gap:18px}
+.technical-app .course-module-title h3{font-size:18px;letter-spacing:-.04em}
+.technical-app .module-progress-track{background:#edf0eb;border-radius:99px}
+.technical-app .module-progress-track i{background:var(--ref-accent);border-radius:99px}
+.technical-app .lesson-link{border-color:var(--ref-line);padding:13px 12px}
+.technical-app .lesson-link:hover{background:#f7f8f5}
+.technical-app .lesson-check{border-color:#cfd5cf}
+.technical-app .lesson-link.done .lesson-check{background:var(--ref-green);border-color:var(--ref-green)}
+.technical-app .btn,.technical-app button.btn{border-radius:999px;background:#1d211f;border-color:#1d211f;color:#fff}
+.technical-app .btn.secondary{background:#f4f5f2;border-color:var(--ref-line);color:#242825}
+.technical-app input,.technical-app select,.technical-app textarea{border-radius:11px;border-color:var(--ref-line);background:#fff}
+.technical-app .textbook-layout{gap:18px}
+.technical-app .textbook-sidebar,.technical-app .textbook-paper,.technical-app .textbook-tools,.technical-app .textbook-progress-card{
+ background:#fff;border:1px solid var(--ref-line);border-radius:18px;box-shadow:none
+}
+.technical-app .textbook-sidebar{padding:18px}
+.technical-app .textbook-paper{padding:clamp(22px,3vw,42px)}
+.technical-app .textbook-prose{color:#303633;line-height:1.8}
+.technical-app .code-wrap{border-radius:14px;border:1px solid #252a28;overflow:hidden}
+.technical-app .code-wrap pre{background:#171c1b;color:#e8eeea}
+.technical-app .copy-btn{border-radius:8px}
+.technical-app .app-sidebar .sidebar-link:focus-visible{outline:2px solid var(--ref-accent);outline-offset:2px}
+@media(max-width:900px){
+ .technical-app .dashboard-overview-grid{grid-template-columns:1fr}
+ .technical-app .dashboard-recommend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .technical-app .app-topbar{height:60px;padding:0 14px;gap:10px}
+ .technical-app .app-topbar .wordmark{min-width:0;font-size:18px}
+ .technical-app .workspace-search{display:none}
+ .technical-app .nav-actions .assistant-link,.technical-app .nav-actions>#logout{display:none}
+ .technical-app .app-layout{grid-template-columns:1fr;min-height:calc(100vh - 60px)}
+ .technical-app .app-sidebar{position:fixed;z-index:35;left:0;top:auto;bottom:0;width:100%;height:62px;padding:6px 12px;background:rgba(255,255,255,.96);border:0;border-top:1px solid var(--ref-line);display:flex;flex-direction:row;justify-content:space-around;align-items:center;backdrop-filter:blur(16px)}
+ .technical-app .sidebar-group,.technical-app .sidebar-account{display:flex;flex-direction:row;justify-content:space-around;gap:4px;width:auto;margin:0;padding:0;border:0}
+ .technical-app .sidebar-section-label,.technical-app .sidebar-footer{display:none}
+ .technical-app .sidebar-link{width:44px;height:44px}
+ .technical-app .sidebar-link span{display:none}
+ .technical-app .app-content{padding:22px 14px 88px}
+ .technical-app .dashboard-page-intro,.technical-app .page-heading{align-items:flex-start;flex-direction:column;gap:12px}
+ .technical-app .dashboard-overview-grid{grid-template-columns:1fr}
+ .technical-app .dashboard-continue-card{min-height:210px;padding:22px}
+ .technical-app .dashboard-summary-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .technical-app .dashboard-course-row{grid-template-columns:34px minmax(0,1fr) 40px 14px;gap:8px}
+ .technical-app .dashboard-course-progress{display:none}
+ .technical-app .dashboard-recommend-grid{grid-template-columns:1fr}
+ .technical-app .dashboard-recommend-card{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center}
+ .technical-app .dashboard-recommend-image{height:92px}
+ .technical-app .textbook-layout{grid-template-columns:minmax(0,1fr)}
+}
