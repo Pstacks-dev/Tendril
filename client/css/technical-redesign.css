@@ -270,7 +270,7 @@
 
 /* Explicit brand mark: do not depend on a CSS pseudo-element to load the logo. */
 .wordmark{display:inline-flex;align-items:center;gap:.48rem}
-.wordmark:before{display:none!important;content:none!important}
+.wordmark:before{display:inline-block!important;content:""!important;width:1.5em!important;height:1.5em!important;flex:0 0 1.5em!important;background:url('/assets/tendril-mark.svg') center/contain no-repeat!important}
 .wordmark .wordmark-mark{display:block!important;width:1.5em!important;height:1.5em!important;max-width:none!important;flex:0 0 1.5em;object-fit:contain}
 .wordmark .wordmark-name{display:inline-flex;align-items:baseline}
 .wordmark .wordmark-name>span{color:var(--lime,#a3b51b)}
