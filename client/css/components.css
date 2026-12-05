@@ -12,3 +12,6 @@
 .lesson-prose :not(pre)>code{padding:.15rem .38rem;border-radius:5px;background:#ecebe5;color:#6a4c16;font: .88em ui-monospace,SFMono-Regular,Menlo,monospace}
 .lesson-callout{margin:1.25rem 0;padding:1rem 1.15rem;border-left:3px solid var(--lime);border-radius:0 12px 12px 0;background:rgba(230,245,59,.1)}
 .lesson-callout p{margin:.35rem 0 0}
+
+/* Credits remain in curriculum metadata; never overlay photography. */
+.photo-credit,.auth-photo-credit{display:none!important}
