@@ -107,6 +107,18 @@ async function lessonPage(slug,id){
  const content='<div class="textbook-layout"><aside class="textbook-sidebar"><a class="textbook-back-link" href="/courses/'+slug+'">← Course overview</a><div class="textbook-course-heading"><span class="eyebrow">'+esc(course.track_title||'COURSE')+' CURRICULUM</span><h2>'+esc(course.title)+'</h2><div class="textbook-course-progress"><i style="width:'+progress+'%"></i></div><small>'+lessons.filter(l=>l.completed).length+' of '+lessons.length+' lessons completed</small></div><nav aria-label="Course modules">'+moduleNav+'</nav></aside><main class="textbook-main"><div class="textbook-breadcrumb"><span>'+esc(course.title)+'</span><span>/</span><span>'+esc(currentModule.title)+'</span></div><header class="textbook-lesson-header"><div class="textbook-section-kicker">MODULE '+String(moduleNumber).padStart(2,'0')+' · LESSON '+String(current+1).padStart(2,'0')+' OF '+lessons.length+'</div><h1>'+esc(lesson.title)+'</h1><p>'+esc(lesson.summary||'Read through the lesson notes, then check your understanding.')+'</p><div class="textbook-meta"><span>'+(lesson.duration_minutes||10)+' minute read</span><span>•</span><span>'+esc(course.track_title||'Learning notes')+'</span></div></header><article class="textbook-paper" id="lesson-notes"><div class="textbook-paper-label"><span>TENDRIL LEARNING NOTES</span><span>'+String(moduleNumber).padStart(2,'0')+' / '+String(current+1).padStart(2,'0')+'</span></div><div class="lesson-body textbook-prose">'+noteContent+'</div><div class="textbook-paper-footer"><span>'+esc(course.title)+'</span><span>LESSON '+String(current+1).padStart(2,'0')+'</span></div></article>'+quiz+'<div class="textbook-navigation"><div class="textbook-navigation-prev">'+prevMarkup+'</div><div class="textbook-navigation-next">'+nextMarkup+'</div></div></main></div>';
  app.innerHTML='<div class="app-shell">'+await topbar(currentUser)+content+'</div>';
  await wireShell();
+ $('#lesson-notes')?.addEventListener('click',async event=>{
+  const button=event.target.closest('.lesson-copy-code');
+  if(!button)return;
+  const code=button.closest('.lesson-code-panel')?.querySelector('pre code')?.textContent||'';
+  try{
+   await navigator.clipboard.writeText(code);
+   button.textContent='Copied';
+   setTimeout(()=>{button.textContent='Copy code'},1400);
+  }catch{
+   toast('Copy unavailable','Select the code block and copy it manually.');
+  }
+ });
  $('#next-lesson')?.addEventListener('click',()=>{location.href='/courses/'+slug+'?lesson='+next.id});
  $('#mark-complete')?.addEventListener('click',async()=>{
   const button=$('#mark-complete');
