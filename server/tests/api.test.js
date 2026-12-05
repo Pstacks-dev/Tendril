@@ -41,6 +41,7 @@ describe('Trendril API',()=>{
  it('covers avatar removal and account email/password settings',async()=>{
   const email=`settings-${Date.now()}@example.com`;
   await post('/auth/signup',{name:'Settings Learner',email,password:'a-long-test-password'});
+  const me=await agent.get('/api/v1/auth/me');expect(me.body.user.email).toBe(email);
   const profile=await agent.patch('/api/v1/account/profile').set('CSRF-Token',agent.csrf).send({theme:'light'});expect(profile.status).toBe(200);
   const password=await agent.patch('/api/v1/account/password').set('CSRF-Token',agent.csrf).send({currentPassword:'a-long-test-password',newPassword:'new-long-test-password'});expect(password.status,JSON.stringify(password.body)).toBe(200);
   const emailChange=await agent.patch('/api/v1/account/email').set('CSRF-Token',agent.csrf).send({email:`changed-${Date.now()}@example.com`,password:'new-long-test-password'});expect(emailChange.status).toBe(200);
