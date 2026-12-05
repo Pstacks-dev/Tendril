@@ -38,7 +38,7 @@ export async function up(knex){
       if(!trackRow)throw new Error(`Missing ${track} track; refusing to create a parallel course.`);
       const course=await trx('courses').where({track_id:trackRow.id}).orderBy('sort_order').first();
       if(!course)throw new Error(`Missing ${track} course.`);
-      const modules=await trx('modules').where({course_id:course.id}).orderBy('sort_order');
+      const modules=await trx('modules').where({course_id:course.id,is_active:true}).orderBy('sort_order');
       if(modules.length!==source.modules.length)throw new Error(`${track}: module identities do not match uploaded source.`);
 
       let totalMinutes=0;
