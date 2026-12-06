@@ -34,10 +34,10 @@ function cleanQuestion(question, id) {
   };
 }
 
-function uniqueQuestions(modules) {
+function uniqueQuestions(modules, prefix) {
   const seen = new Set();
   return modules.flatMap((module, moduleIndex) => module.lessons.flatMap((lesson, lessonIndex) =>
-    (lesson.quiz || []).map((q, questionIndex) => cleanQuestion(q, `${moduleIndex}:${lessonIndex}:${questionIndex}`))
+    (lesson.quiz || []).map((q, questionIndex) => cleanQuestion(q, `${prefix}:${moduleIndex}:${lessonIndex}:${questionIndex}`))
   )).filter(q => {
     if (!q) return false;
     const key = q.prompt.toLowerCase();
@@ -126,7 +126,7 @@ export async function up(knex) {
 
       for (let index = 0; index < activeModules.length; index++) {
         const module = activeModules[index];
-        const candidates = uniqueQuestions(groups[index]);
+        const candidates = uniqueQuestions(groups[index], `${course.track_slug}:${index}`);
         if (candidates.length < MODULE_QUESTION_COUNT) {
           throw new Error(`${course.track_slug}/${module.title}: only ${candidates.length} valid maintained questions; need ${MODULE_QUESTION_COUNT}. No data changed.`);
         }
