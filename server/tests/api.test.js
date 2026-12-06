@@ -11,6 +11,30 @@ describe('Trendril API',()=>{
  it('lists seeded tracks and course curriculum',async()=>{const res=await agent.get('/api/v1/courses');expect(res.status).toBe(200);expect(res.body.courses.length).toBe(5);const detail=await agent.get('/api/v1/courses/html-complete-path');expect(detail.body.modules[0].lessons.length).toBeGreaterThan(0);});
  it('enrolls, records lesson progress and evaluates achievements',async()=>{const id=Date.now();await post('/auth/signup',{name:'Progress Learner',email:`progress-${id}@example.com`,password:'a-long-test-password'});const enrolled=await post(`/courses/${course.id}/enroll`,{});expect(enrolled.body.enrolled).toBe(true);const complete=await post(`/lessons/${lesson.id}/complete`,{});expect(complete.body.completed).toBe(true);expect(complete.body.earned.some(x=>x.key==='first_lesson')).toBe(true);});
  it('keeps source metadata private and does not invent quiz questions',async()=>{await post('/auth/signup',{name:'Quiz Learner',email:`quiz-${Date.now()}@example.com`,password:'a-long-test-password'});await post(`/courses/${course.id}/enroll`,{});const q=await agent.get(`/api/v1/lessons/${lesson.id}`);expect(q.status).toBe(200);expect(q.body.lesson).not.toHaveProperty('source_url');expect(q.body.lesson).not.toHaveProperty('source_license');expect(q.body.lesson).not.toHaveProperty('source_title');expect(q.body.questions).toEqual([]);const result=await post(`/lessons/${lesson.id}/quiz`,{answers:{}});expect(result.status).toBe(404);});
+ it('loads and submits a repaired module assessment',async()=>{
+  await post('/auth/signup',{name:'Assessment Learner',email:`assessment-${Date.now()}@example.com`,password:'a-long-test-password'});
+  await post(`/courses/${course.id}/enroll`,{});
+  const assessment=await db('assessments').where({course_id:course.id,type:'module_test',is_active:true}).first();
+  expect(assessment).toBeTruthy();
+  const questions=await db('assessment_questions').where({assessment_id:assessment.id}).orderBy('sort_order');
+  expect(questions).toHaveLength(5);
+  for(const q of questions){
+    const options=JSON.parse(q.options);
+    expect(q.prompt.length).toBeGreaterThan(17);
+    expect(options).toHaveLength(4);
+    expect(q.correct_index).toBeGreaterThanOrEqual(0);
+    expect(q.correct_index).toBeLessThan(4);
+    expect(q.prompt).not.toMatch(/wikitext|which term is best described|which of the following best describes/i);
+  }
+  const loaded=await agent.get(`/api/v1/assessments/${assessment.id}`);
+  expect(loaded.status).toBe(200);
+  expect(loaded.body.questions).toHaveLength(5);
+  const answers=Object.fromEntries(questions.map(q=>[q.id,q.correct_index]));
+  const submitted=await post(`/assessments/${assessment.id}/submit`,{answers});
+  expect(submitted.status,JSON.stringify(submitted.body)).toBe(200);
+  expect(submitted.body.attemptId).toBeTruthy();
+  expect(submitted.body.passed).toBe(true);
+ });
  it('validates and processes an avatar upload',async()=>{await post('/auth/signup',{name:'Avatar Learner',email:`avatar-${Date.now()}@example.com`,password:'a-long-test-password'});const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p7sAAAAASUVORK5CYII=','base64');const res=await agent.post('/api/v1/account/avatar').set('CSRF-Token',agent.csrf).attach('avatar',png,{filename:'avatar.png',contentType:'image/png'});expect(res.status).toBe(200);expect(res.body.avatarUrl).toContain('/uploads/avatar-');});
  it('requires a session for protected endpoints',async()=>{const anon=request.agent(app);const res=await anon.get('/api/v1/profile');expect(res.status).toBe(401)});
 
