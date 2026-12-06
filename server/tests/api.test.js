@@ -34,6 +34,19 @@ describe('Trendril API',()=>{
   expect(submitted.status,JSON.stringify(submitted.body)).toBe(200);
   expect(submitted.body.attemptId).toBeTruthy();
   expect(submitted.body.passed).toBe(true);
+  const allCourses=await db('courses').select('id');
+  for(const item of allCourses){
+    const moduleTests=await db('assessments').where({course_id:item.id,type:'module_test',is_active:true});
+    expect(moduleTests.length).toBeGreaterThan(0);
+    for(const test of moduleTests){
+      const count=await db('assessment_questions').where({assessment_id:test.id}).count({n:'id'}).first();
+      expect(Number(count.n)).toBe(5);
+    }
+    const finalExam=await db('assessments').where({course_id:item.id,type:'final_exam',is_active:true}).first();
+    expect(finalExam).toBeTruthy();
+    const finalCount=await db('assessment_questions').where({assessment_id:finalExam.id}).count({n:'id'}).first();
+    expect(Number(finalCount.n)).toBe(20);
+  }
  });
  it('validates and processes an avatar upload',async()=>{await post('/auth/signup',{name:'Avatar Learner',email:`avatar-${Date.now()}@example.com`,password:'a-long-test-password'});const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p7sAAAAASUVORK5CYII=','base64');const res=await agent.post('/api/v1/account/avatar').set('CSRF-Token',agent.csrf).attach('avatar',png,{filename:'avatar.png',contentType:'image/png'});expect(res.status).toBe(200);expect(res.body.avatarUrl).toContain('/uploads/avatar-');});
  it('requires a session for protected endpoints',async()=>{const anon=request.agent(app);const res=await anon.get('/api/v1/profile');expect(res.status).toBe(401)});
