@@ -442,3 +442,39 @@
  .app-shell .dashboard-recommend-image{height:76px}
  .app-shell .dashboard-recommend-card>div{padding:0}
 }
+
+
+/* Shared Tendril palette for every authenticated screen. */
+.app-shell,.technical-app{
+  --app-canvas:#f7f7f3;--surface:#fff;--surface-subtle:#f0f2eb;--surface-raised:#fff;
+  --text-primary:#20231f;--text-secondary:#50574c;--text-muted:#747b70;--border:#e1e5da;
+  --action:#46543a;--action-hover:#35432c;--action-subtle:#edf1e4;--focus:#687b4a;
+  --success:#397653;--warning:#94651e;--danger:#a94343;--info:#496b8a;
+  --shadow:0 10px 28px rgba(32,35,31,.06)
+}
+[data-theme="dark"] .app-shell,[data-theme="dark"] .technical-app{
+  --app-canvas:#1c201b;--surface:#252a23;--surface-subtle:#30372d;--surface-raised:#343b31;
+  --text-primary:#f2f4ec;--text-secondary:#c6ccbd;--text-muted:#9da694;--border:#424a3e;
+  --action:#d5e64a;--action-hover:#e1ed78;--action-subtle:#343d27;--focus:#d5e64a;
+  --success:#83c79a;--warning:#e0b66e;--danger:#e28b87;--info:#91b6d6;
+  --shadow:0 14px 34px rgba(0,0,0,.22)
+}
+.app-shell .btn,.technical-app .btn{
+  background:var(--action);border-color:var(--action);color:#fff;
+  border-radius:8px;box-shadow:none
+}
+.app-shell .btn:hover,.technical-app .btn:hover{background:var(--action-hover);border-color:var(--action-hover);color:#fff}
+.app-shell .btn.secondary,.technical-app .btn.secondary{
+  background:var(--surface);border-color:var(--border);color:var(--text-primary)
+}
+.app-shell .btn.secondary:hover,.technical-app .btn.secondary:hover{
+  background:var(--surface-subtle);border-color:var(--text-muted);color:var(--text-primary)
+}
+.app-shell .btn.lime,.technical-app .btn.lime{background:#d5e64a;border-color:#d5e64a;color:#20231f}
+.app-shell .btn.lime:hover,.technical-app .btn.lime:hover{background:#c5d63b;border-color:#c5d63b;color:#20231f}
+.app-shell .sidebar-link.active{background:var(--action-subtle);color:var(--action)}
+.app-shell .dashboard-continue-card{background:var(--surface);color:var(--text-primary);border-color:var(--border)}
+.app-shell .dashboard-continue-card h2{color:var(--text-primary)}
+.app-shell .dashboard-continue-card p{color:var(--text-secondary)}
+.app-shell .dashboard-continue-card a{background:var(--action);color:#fff}
+.app-shell .dashboard-continue-card a:hover{background:var(--action-hover);color:#fff}
